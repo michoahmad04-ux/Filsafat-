@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Filsafat — Achmad Jawwad Jatmika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green:  #1a6b40;
+      --green2: #2e9e65;
+      --green3: #1e8c52;
+      --blue:   #1a4a8a;
+      --blue2:  #2563b0;
+      --blue3:  #2980d4;
+      --white:  #1a1f1c;
+      --off:    #2c3530;
+      --gold:   #a06c10;
+      --bg:     #f5f8f6;
+      --bg2:    #eaf2ed;
+      --card:   #ffffff;
+      --text:   #1a1f1c;
+      --muted:  #4a5750;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; overflow-x:hidden; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ══════════════════════════
+       HOME — 4 PANEL BERJEJER
+    ══════════════════════════ */
+    #home {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header tipis di atas */
+    .site-header {
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid rgba(30,140,82,0.2);
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .site-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--green3);
+      letter-spacing: 0.05em;
+    }
+
+    .site-by {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      color: rgba(26,31,28,0.5);
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .site-by span {
+      display: block;
+      color: var(--green3);
+      font-size: 0.62rem;
+    }
+
+    /* Hero title area */
+    .home-hero {
+      background: linear-gradient(180deg, #eaf2ed 0%, #f0f8f4 100%);
+      text-align: center;
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .home-hero::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(30,140,82,0.08) 0%, transparent 70%);
+      pointer-events:none;
+    }
+
+    .home-hero-phi {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-style: italic;
+      font-weight: 900;
+      color: var(--green3);
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(30,140,82,0.25);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%,100% { text-shadow: 0 2px 20px rgba(30,140,82,0.2); }
+      50%      { text-shadow: 0 2px 40px rgba(30,140,82,0.45); }
+    }
+
+    .home-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(26,31,28,0.5);
+      margin-top: 0.3rem;
+    }
+
+    .home-hero-line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green3), transparent);
+      margin: 1rem auto 0;
+    }
+
+    /* 4 JENDELA BERJEJER */
+    .panels {
+      display: flex;
+      flex: 1;
+      min-height: 55vh;
+    }
+
+    .panel {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .panel:hover { flex: 1.6; }
+
+    /* Background gambar filsuf via SVG placeholder + overlay warna */
+    .panel-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center top;
+      transition: transform 0.6s ease;
+      filter: grayscale(30%) brightness(0.55);
+    }
+
+    .panel:hover .panel-bg {
+      transform: scale(1.06);
+      filter: grayscale(0%) brightness(0.65);
+    }
+
+    /* Gambar filsuf menggunakan public domain Wikimedia */
+    .p1 .panel-bg {
+      background-image:
+        linear-gradient(180deg, rgba(13,43,74,0.6) 0%, rgba(13,43,74,0.85) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Plato_Silanion_Musei_Capitolini_MC1377.jpg/440px-Plato_Silanion_Musei_Capitolini_MC1377.jpg');
+      background-blend-mode: multiply;
+    }
+
+    .p2 .panel-bg {
+      background-image:
+        linear-gradient(180deg, rgba(26,74,46,0.6) 0%, rgba(26,74,46,0.88) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/440px-Aristotle_Altemps_Inv8575.jpg');
+      background-blend-mode: multiply;
+    }
+
+    .p3 .panel-bg {
+      background-image:
+        linear-gradient(180deg, rgba(13,43,74,0.55) 0%, rgba(26,74,46,0.85) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Kant_gemaelde_3.jpg/440px-Kant_gemaelde_3.jpg');
+      background-blend-mode: multiply;
+    }
+
+    .p4 .panel-bg {
+      background-image:
+        linear-gradient(180deg, rgba(26,74,46,0.55) 0%, rgba(13,43,74,0.88) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/AverroesAndPorphyry.jpg/440px-AverroesAndPorphyry.jpg');
+      background-blend-mode: multiply;
+    }
+
+    .p5 .panel-bg {
+      background-image:
+        linear-gradient(180deg, rgba(80,20,80,0.6) 0%, rgba(40,10,60,0.88) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Socrates_Louvre.jpg/440px-Socrates_Louvre.jpg');
+      background-blend-mode: multiply;
+    }
+
+    .p6 .panel-bg {
+      background-image:
+        linear-gradient(180deg, rgba(100,50,0,0.6) 0%, rgba(50,20,0,0.88) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Immanuel_Kant_%28painted_portrait%29.jpg/440px-Immanuel_Kant_%28painted_portrait%29.jpg');
+      background-blend-mode: multiply;
+    }
+
+    .p5 .panel-num { color: #c084fc; }
+    .p6 .panel-num { color: #fb923c; }
+
+    /* Gradient overlay bawah */
+    .panel::after {
+      content:'';
+      position:absolute;
+      bottom:0; left:0; right:0;
+      height: 65%;
+      background: linear-gradient(0deg, rgba(10,30,18,0.92) 0%, transparent 100%);
+      pointer-events:none;
+    }
+
+    /* Garis pemisah panel */
+    .panel + .panel {
+      border-left: 1px solid rgba(30,140,82,0.2);
+    }
+
+    /* Konten panel */
+    .panel-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      padding: 1.5rem 1.2rem 2rem;
+      transition: transform 0.4s ease;
+    }
+
+    .panel:hover .panel-content { transform: translateY(-6px); }
+
+    .panel-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      margin-bottom: 0.4rem;
+      opacity: 0.6;
+    }
+
+    .p1 .panel-num, .p3 .panel-num { color: var(--blue3); }
+    .p2 .panel-num, .p4 .panel-num { color: var(--green3); }
+
+    .panel-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .panel:hover .panel-icon { transform: scale(1.2); }
+
+    .panel-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+
+    .panel-sub {
+      font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+      color: rgba(255,255,255,0.65);
+      font-style: italic;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .panel:hover .panel-sub { display: block; }
+
+    .panel-cta {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(76,175,128,0.5);
+      color: var(--green3);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    }
+
+    .panel:hover .panel-cta {
+      opacity: 1;
+      transform: none;
+    }
+
+    .panel-cta:hover { background: rgba(76,175,128,0.15); }
+
+    /* Top badge (nomor besar semi-transparan) */
+    .panel-big-num {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 900;
+      font-style: italic;
+      color: #fff;
+      opacity: 0.06;
+      line-height: 1;
+      z-index: 2;
+      user-select: none;
+      transition: opacity 0.4s;
+    }
+
+    .panel:hover .panel-big-num { opacity: 0.12; }
+
+    /* Footer home */
+    .home-footer {
+      background: rgba(255,255,255,0.97);
+      border-top: 1px solid rgba(30,140,82,0.15);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .by-credit {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+      font-style: italic;
+      color: rgba(26,31,28,0.75);
+    }
+
+    .by-credit strong {
+      color: var(--green3);
+      font-weight: 700;
+    }
+
+    .by-univ {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: rgba(26,31,28,0.4);
+      text-align: right;
+    }
+
+    /* ══════════════════════════
+       HALAMAN KONTEN
+    ══════════════════════════ */
+    .page {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+      animation: pageIn 0.45s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes pageIn {
+      from { opacity:0; transform:translateY(16px); }
+      to   { opacity:1; transform:none; }
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 1rem; left: 1.2rem;
+      z-index: 200;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(30,140,82,0.35);
+      color: var(--green3);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, border-color 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .back-btn:hover { background: rgba(30,140,82,0.08); border-color: var(--green3); }
+
+    /* Page hero */
+    .page-hero {
+      padding: 5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ph-blue::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, #ddeeff 0%, #f0f6ff 100%);
+    }
+
+    .ph-green::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, #d4ede0 0%, #eaf4ec 100%);
+    }
+
+    .page-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      position: relative; z-index:1;
+    }
+
+    .ph-blue .page-label { color: var(--blue3); }
+    .ph-green .page-label { color: var(--green3); }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.1;
+      position: relative; z-index:1;
+      color: #1a1f1c;
+    }
+
+    .page-divider {
+      width: 80px; height: 1px;
+      margin: 1.5rem auto;
+      position: relative; z-index:1;
+    }
+
+    .ph-blue .page-divider { background: linear-gradient(90deg, transparent, var(--blue3), transparent); }
+    .ph-green .page-divider { background: linear-gradient(90deg, transparent, var(--green3), transparent); }
+
+    .page-subtitle {
+      font-size: 1rem;
+      color: rgba(26,31,28,0.55);
+      font-style: italic;
+      max-width: 580px;
+      margin: 0 auto;
+      position: relative; z-index:1;
+    }
+
+    .page-body { max-width: 1000px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+    /* ── TIMELINE ── */
+    .timeline { position:relative; padding-left:2.5rem; }
+
+    .timeline::before {
+      content:'';
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:2px;
+      background: linear-gradient(180deg, var(--blue3), var(--green3), var(--blue3));
+    }
+
+    .tl-item {
+      position:relative;
+      margin-bottom:2.8rem;
+      opacity:0; transform:translateX(-14px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .tl-item.vis { opacity:1; transform:none; }
+
+    .tl-dot {
+      position:absolute;
+      left:-3rem; top:0.3rem;
+      width:13px; height:13px;
+      border-radius:50%;
+      background: var(--green3);
+      border:2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--green3);
+    }
+
+    .tl-era {
+      font-family:'Space Mono', monospace;
+      font-size:0.58rem;
+      letter-spacing:0.18em;
+      color: var(--blue3);
+      text-transform:uppercase;
+      margin-bottom:0.25rem;
+    }
+
+    .tl-title {
+      font-family:'Playfair Display', serif;
+      font-size:1.3rem;
+      font-weight:700;
+      margin-bottom:0.4rem;
+      color: #1a1f1c;
+    }
+
+    .tl-body {
+      font-size:0.97rem;
+      color: #4a5750;
+      line-height:1.75;
+    }
+
+    /* ── MAZHAB GRID ── */
+    .mazhab-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(270px,1fr));
+      gap:1.2rem;
+    }
+
+    .mcard {
+      border:1px solid rgba(30,140,82,0.2);
+      border-top:3px solid var(--green3);
+      padding:1.6rem;
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      opacity:0; transform:translateY(18px);
+      transition:opacity 0.5s, transform 0.5s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .mcard.vis { opacity:1; transform:none; }
+    .mcard:hover { background:#f0faf4; box-shadow: 0 4px 20px rgba(30,140,82,0.12); }
+
+    .mcard-icon { font-size:1.8rem; margin-bottom:0.6rem; display:block; }
+
+    .mcard-name {
+      font-family:'Playfair Display', serif;
+      font-size:1.2rem;
+      font-weight:700;
+      margin-bottom:0.25rem;
+      color: #1a1f1c;
+    }
+
+    .mcard-origin {
+      font-family:'Space Mono', monospace;
+      font-size:0.52rem;
+      letter-spacing:0.12em;
+      color:var(--green3);
+      text-transform:uppercase;
+      margin-bottom:0.7rem;
+    }
+
+    .mcard-desc { font-size:0.9rem; color:#4a5750; line-height:1.65; }
+    .mcard-tokoh { margin-top:0.7rem; font-size:0.8rem; color:var(--green2); font-style:italic; }
+
+    /* ── FILSUF CARDS ── */
+    .filsuf-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(290px,1fr));
+      gap:1.5rem;
+    }
+
+    .fcard {
+      background: #ffffff;
+      border:1px solid rgba(41,128,212,0.2);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      padding:1.8rem;
+      position:relative;
+      overflow:hidden;
+      opacity:0; transform:scale(0.96);
+      transition:opacity 0.5s, transform 0.5s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .fcard.vis { opacity:1; transform:none; }
+    .fcard:hover { border-color:rgba(41,128,212,0.45); box-shadow: 0 4px 20px rgba(41,128,212,0.1); }
+
+    .fcard-initial {
+      position:absolute;
+      right:0.5rem; top:-0.3rem;
+      font-family:'Playfair Display', serif;
+      font-size:4.5rem;
+      font-weight:900;
+      color:var(--blue3);
+      opacity:0.08;
+      line-height:1;
+      user-select:none;
+    }
+
+    .fcard-period {
+      font-family:'Space Mono', monospace;
+      font-size:0.56rem;
+      letter-spacing:0.14em;
+      color:var(--blue3);
+      margin-bottom:0.4rem;
+    }
+
+    .fcard-name {
+      font-family:'Playfair Display', serif;
+      font-size:1.3rem;
+      font-weight:700;
+      font-style:italic;
+      margin-bottom:0.15rem;
+      color: #1a1f1c;
+    }
+
+    .fcard-origin { font-size:0.8rem; color:#7a8c85; font-style:italic; margin-bottom:0.9rem; }
+
+    .fcard-quote {
+      font-size:0.97rem;
+      font-style:italic;
+      color:var(--blue3);
+      line-height:1.6;
+      border-left:2px solid var(--blue3);
+      padding-left:0.9rem;
+      margin-bottom:0.9rem;
+    }
+
+    .fcard-bio { font-size:0.88rem; color:#4a5750; line-height:1.65; }
+
+    /* ── ISLAM CARDS ── */
+    .islam-intro {
+      background:#f0faf4;
+      border:1px solid rgba(30,140,82,0.25);
+      border-left:4px solid var(--green3);
+      padding:1.6rem 1.8rem;
+      margin-bottom:2.5rem;
+      font-size:1rem;
+      line-height:1.8;
+      color: #2c3530;
+    }
+
+    .islam-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+      gap:1.2rem;
+      margin-bottom:2.5rem;
+    }
+
+    .icard {
+      background:#ffffff;
+      border:1px solid rgba(30,140,82,0.2);
+      border-top:3px solid var(--green3);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      padding:1.6rem;
+      opacity:0; transform:translateY(16px);
+      transition:opacity 0.5s, transform 0.5s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .icard.vis { opacity:1; transform:none; }
+    .icard:hover { background:#f0faf4; box-shadow:0 4px 18px rgba(30,140,82,0.1); }
+
+    .icard-period {
+      font-family:'Space Mono', monospace;
+      font-size:0.55rem;
+      letter-spacing:0.13em;
+      color:var(--green3);
+      margin-bottom:0.4rem;
+    }
+
+    .icard-name { font-family:'Playfair Display', serif; font-size:1.2rem; font-weight:700; margin-bottom:0.2rem; color:#1a1f1c; }
+    .icard-arabic { font-size:0.88rem; color:#7a8c85; font-style:italic; margin-bottom:0.7rem; }
+    .icard-desc { font-size:0.89rem; color:#4a5750; line-height:1.65; }
+    .icard-pengaruh { margin-top:0.7rem; font-size:0.8rem; color:var(--green2); font-style:italic; }
+
+    .pengaruh-section {
+      background:#f0f6ff;
+      border:1px solid rgba(41,128,212,0.2);
+      padding:2rem;
+      margin-top:1.5rem;
+    }
+
+    .pengaruh-title {
+      font-family:'Playfair Display', serif;
+      font-size:1.4rem;
+      font-weight:700;
+      color:var(--blue2);
+      margin-bottom:1.2rem;
+    }
+
+    .pengaruh-list { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:0.8rem; }
+
+    .pengaruh-list li {
+      padding:0.9rem 1rem;
+      background:#ffffff;
+      border-left:3px solid var(--blue3);
+      font-size:0.88rem;
+      color:#4a5750;
+      line-height:1.55;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+
+    .pengaruh-list li strong {
+      display:block;
+      color:var(--blue2);
+      font-family:'Playfair Display', serif;
+      font-size:0.95rem;
+      margin-bottom:0.25rem;
+    }
+
+    /* Page footer */
+    .page-footer {
+      border-top:1px solid rgba(30,140,82,0.15);
+      text-align:center;
+      padding:2rem;
+      font-family:'Space Mono', monospace;
+      font-size:0.56rem;
+      letter-spacing:0.14em;
+      color:rgba(26,31,28,0.3);
+      background: var(--bg2);
+    }
+
+    /* ── CABANG FILSAFAT ── */
+    .cabang-intro {
+      background: #f9f0ff;
+      border: 1px solid rgba(147,51,234,0.2);
+      border-left: 4px solid #9333ea;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #2c1f3a;
+    }
+
+    .cabang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+      gap: 1.3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .ccard {
+      background: #ffffff;
+      border: 1px solid rgba(147,51,234,0.15);
+      border-top: 3px solid #9333ea;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      padding: 1.7rem;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.5s, transform 0.5s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .ccard.vis { opacity:1; transform:none; }
+    .ccard:hover { background: #f9f0ff; box-shadow: 0 4px 18px rgba(147,51,234,0.1); }
+
+    .ccard-icon { font-size: 1.8rem; margin-bottom: 0.6rem; display: block; }
+    .ccard-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 0.25rem; color: #2c1f3a;
+    }
+    .ccard-en { font-family:'Space Mono',monospace; font-size:0.52rem; letter-spacing:0.13em; color:#9333ea; text-transform:uppercase; margin-bottom:0.7rem; }
+    .ccard-desc { font-size:0.9rem; color:#4a3d5a; line-height:1.65; }
+    .ccard-pertanyaan { margin-top:0.7rem; font-size:0.82rem; color:#7c3aed; font-style:italic; }
+
+    .ph-purple::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, #ede0ff 0%, #f6f0ff 100%);
+    }
+
+    .ph-purple .page-label { color:#9333ea; }
+    .ph-purple .page-divider { background: linear-gradient(90deg, transparent, #9333ea, transparent); }
+    .ph-purple .page-title { color: #2c1f3a; }
+
+    /* ── TOKOH DUNIA CARDS ── */
+    .ph-orange::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, #fff0e0 0%, #fff8f0 100%);
+    }
+
+    .ph-orange .page-label { color:#ea6c00; }
+    .ph-orange .page-divider { background: linear-gradient(90deg, transparent, #ea6c00, transparent); }
+    .ph-orange .page-title { color: #2a1500; }
+
+    .tokoh-filter {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem; letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(234,108,0,0.35);
+      color: rgba(234,108,0,0.8);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(234,108,0,0.1);
+      border-color: #ea6c00;
+      color: #ea6c00;
+    }
+
+    .tokoh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+      gap: 1.5rem;
+    }
+
+    .tcard {
+      background: #ffffff;
+      border: 1px solid rgba(234,108,0,0.18);
+      border-top: 3px solid #ea6c00;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      padding: 1.8rem;
+      opacity: 0; transform: scale(0.96);
+      transition: opacity 0.5s, transform 0.5s, border-color 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+
+    .tcard.vis { opacity:1; transform:none; }
+    .tcard:hover { border-color: rgba(234,108,0,0.45); box-shadow: 0 4px 20px rgba(234,108,0,0.1); background: #fff8f0; }
+
+    .tcard-initial {
+      position:absolute; right:0.5rem; top:-0.3rem;
+      font-family:'Playfair Display',serif; font-size:4.5rem;
+      font-weight:900; color:#ea6c00; opacity:0.07;
+      line-height:1; user-select:none;
+    }
+
+    .tcard-era { font-family:'Space Mono',monospace; font-size:0.55rem; letter-spacing:0.14em; color:#ea6c00; margin-bottom:0.4rem; }
+    .tcard-name { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; font-style:italic; margin-bottom:0.15rem; color:#2a1500; }
+    .tcard-asal { font-size:0.8rem; color:#8a6050; font-style:italic; margin-bottom:0.6rem; }
+    .tcard-badge {
+      display:inline-block; font-family:'Space Mono',monospace; font-size:0.5rem;
+      letter-spacing:0.12em; text-transform:uppercase;
+      padding:0.2rem 0.6rem; border:1px solid rgba(234,108,0,0.35);
+      color:#ea6c00; margin-bottom:0.9rem; background: rgba(234,108,0,0.05);
+    }
+    .tcard-quote {
+      font-size:0.95rem; font-style:italic; color:#c45a00;
+      line-height:1.6; border-left:2px solid #ea6c00;
+      padding-left:0.9rem; margin-bottom:0.9rem;
+    }
+    .tcard-bio { font-size:0.88rem; color:#4a3020; line-height:1.65; }
+
+    /* ── COMMENT SECTION ── */
+    .comment-section {
+      max-width: 800px;
+      margin: 4rem auto 0;
+      padding: 0 2rem 5rem;
+    }
+
+    .comment-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; font-style: italic;
+      color: #1a1f1c; margin-bottom: 0.3rem;
+    }
+
+    .comment-subtitle {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.56rem; letter-spacing: 0.18em;
+      color: rgba(26,31,28,0.4); text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+
+    .comment-divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, var(--green3), transparent);
+      margin-bottom: 1.8rem;
+    }
+
+    .comment-form { margin-bottom: 2.5rem; }
+
+    .comment-inputs { display:flex; gap:0.8rem; margin-bottom:0.8rem; flex-wrap:wrap; }
+
+    .comment-input, .comment-textarea {
+      background: #ffffff;
+      border: 1px solid rgba(30,140,82,0.25);
+      color: #1a1f1c;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.97rem;
+      padding: 0.7rem 1rem;
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .comment-input { flex:1; min-width:140px; }
+    .comment-input:focus, .comment-textarea:focus { border-color: var(--green3); }
+    .comment-textarea { resize: vertical; min-height: 100px; }
+
+    .comment-submit {
+      margin-top: 0.8rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.6rem;
+      background: var(--green3);
+      border: none;
+      color: #fff; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .comment-submit:hover { background: var(--green2); transform: translateY(-1px); }
+
+    .comment-list { display:flex; flex-direction:column; gap:1rem; }
+
+    .comment-item {
+      background: #ffffff;
+      border: 1px solid rgba(30,140,82,0.15);
+      border-left: 3px solid var(--green3);
+      padding: 1.1rem 1.3rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+
+    .comment-item-header { display:flex; align-items:center; gap:0.8rem; margin-bottom:0.5rem; }
+
+    .comment-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green2), var(--blue2));
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Playfair Display',serif; font-weight:700;
+      font-size:0.85rem; color:#fff; flex-shrink:0;
+    }
+
+    .comment-author { font-family:'Playfair Display',serif; font-size:0.97rem; font-weight:700; color:#1a1f1c; }
+    .comment-time { font-family:'Space Mono',monospace; font-size:0.5rem; letter-spacing:0.12em; color:rgba(26,31,28,0.35); }
+    .comment-text { font-size:0.95rem; color:#4a5750; line-height:1.7; }
+
+    .comment-empty {
+      text-align:center; padding:2rem;
+      font-style:italic; color:rgba(26,31,28,0.35);
+      font-size:0.92rem;
+      border:1px dashed rgba(30,140,82,0.2);
+      background: #f8fdf9;
+    }
+
+    /* ── IG FOLLOW BUTTON ── */
+    .ig-follow-bar {
+      background: linear-gradient(135deg, rgba(131,58,180,0.15) 0%, rgba(253,29,29,0.1) 50%, rgba(252,176,69,0.12) 100%);
+      border: 1px solid rgba(192,132,252,0.3);
+      padding: 1.5rem 2rem;
+      display: flex; align-items:center; justify-content:space-between;
+      gap: 1.2rem; flex-wrap:wrap;
+      margin-top: 0;
+    }
+
+    .ig-follow-left { display:flex; align-items:center; gap:0.9rem; }
+
+    .ig-avatar {
+      width:44px; height:44px; border-radius:50%;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; flex-shrink:0;
+    }
+
+    .ig-info-name {
+      font-family:'Playfair Display',serif; font-size:1rem;
+      font-weight:700; font-style:italic; color:var(--white);
+    }
+
+    .ig-info-handle {
+      font-family:'Space Mono',monospace; font-size:0.55rem;
+      letter-spacing:0.12em; color:rgba(26,31,28,0.5);
+    }
+
+    .ig-follow-btn {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      font-family:'Space Mono',monospace; font-size:0.58rem;
+      letter-spacing:0.15em; text-transform:uppercase;
+      padding:0.6rem 1.4rem;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color:#fff; text-decoration:none; border:none;
+      cursor:pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      font-weight:700;
+    }
+
+    .ig-follow-btn:hover { opacity:0.85; transform:scale(1.03); }
+
+    /* Responsive */
+    @media(max-width:700px) {
+      .panels { flex-direction:column; min-height:auto; }
+      .panel { min-height:40vw; flex:none; }
+      .panel:hover { flex:none; }
+      .panel-sub { display:block; }
+      .panel-cta { opacity:1; transform:none; }
+      .comment-inputs { flex-direction:column; }
+      .ig-follow-bar { flex-direction:column; text-align:center; }
+      .ig-follow-left { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HOME
+══════════════════════════════════════ -->
+<div id="home">
+
+  <header class="site-header">
+    <div class="site-logo">Φ Filsafat Ensiklopedia</div>
+    <div class="site-by">
+      <span>Achmad Jawwad Jatmika</span>
+      Mahasiswa Ushuluddin · Al-Azhar University
+    </div>
+  </header>
+
+  <div class="home-hero">
+    <div class="home-hero-phi">Φ</div>
+    <div class="home-hero-title">Ensiklopedia Pemikiran Dunia</div>
+    <div class="home-hero-line"></div>
+  </div>
+
+  <!-- 4 PANEL BERJEJER -->
+  <div class="panels">
+
+    <!-- Panel 1: Sejarah -->
+    <div class="panel p1" onclick="showPage('p1')">
+      <div class="panel-bg"></div>
+      <div class="panel-big-num">I</div>
+      <div class="panel-content">
+        <div class="panel-num">Jendela 01</div>
+        <span class="panel-icon">📜</span>
+        <div class="panel-title">Sejarah Filsafat</div>
+        <div class="panel-sub">Dari Yunani Kuno hingga Era Kontemporer — 2.600 tahun perjalanan akal budi manusia.</div>
+        <span class="panel-cta">Masuk →</span>
+      </div>
+    </div>
+
+    <!-- Panel 2: Mazhab -->
+    <div class="panel p2" onclick="showPage('p2')">
+      <div class="panel-bg"></div>
+      <div class="panel-big-num">II</div>
+      <div class="panel-content">
+        <div class="panel-num">Jendela 02</div>
+        <span class="panel-icon">🏛️</span>
+        <div class="panel-title">Mazhab-Mazhab</div>
+        <div class="panel-sub">Idealisme, Empirisme, Eksistensialisme, Stoikisme — aliran pemikiran besar dunia.</div>
+        <span class="panel-cta">Masuk →</span>
+      </div>
+    </div>
+
+    <!-- Panel 3: Filsuf & Quotes -->
+    <div class="panel p3" onclick="showPage('p3')">
+      <div class="panel-bg"></div>
+      <div class="panel-big-num">III</div>
+      <div class="panel-content">
+        <div class="panel-num">Jendela 03</div>
+        <span class="panel-icon">🖼️</span>
+        <div class="panel-title">Filsuf & Kata-Katanya</div>
+        <div class="panel-sub">Sokrates, Kant, Nietzsche, Sartre — potret dan kutipan abadi para pemikir terbesar.</div>
+        <span class="panel-cta">Masuk →</span>
+      </div>
+    </div>
+
+    <!-- Panel 4: Filsafat Islam -->
+    <div class="panel p4" onclick="showPage('p4')">
+      <div class="panel-bg"></div>
+      <div class="panel-big-num">IV</div>
+      <div class="panel-content">
+        <div class="panel-num">Jendela 04</div>
+        <span class="panel-icon">🕌</span>
+        <div class="panel-title">Filsafat Islam</div>
+        <div class="panel-sub">Ibn Sina, Al-Farabi, Ibn Rushd — pemikiran Islam dan pengaruhnya ke peradaban dunia.</div>
+        <span class="panel-cta">Masuk →</span>
+      </div>
+    </div>
+
+    <!-- Panel 5: Cabang Filsafat -->
+    <div class="panel p5" onclick="showPage('p5')">
+      <div class="panel-bg"></div>
+      <div class="panel-big-num">V</div>
+      <div class="panel-content">
+        <div class="panel-num" style="color:#c084fc;">Jendela 05</div>
+        <span class="panel-icon">🌿</span>
+        <div class="panel-title">Cabang Filsafat</div>
+        <div class="panel-sub">Metafisika, Epistemologi, Etika, Logika — peta besar wilayah pemikiran filosofis.</div>
+        <span class="panel-cta" style="border-color:rgba(192,132,252,0.5);color:#c084fc;">Masuk →</span>
+      </div>
+    </div>
+
+    <!-- Panel 6: Tokoh Filsafat Dunia -->
+    <div class="panel p6" onclick="showPage('p6')">
+      <div class="panel-bg"></div>
+      <div class="panel-big-num">VI</div>
+      <div class="panel-content">
+        <div class="panel-num" style="color:#fb923c;">Jendela 06</div>
+        <span class="panel-icon">👤</span>
+        <div class="panel-title">Tokoh Filsafat Dunia</div>
+        <div class="panel-sub">Profil lengkap pemikir-pemikir terbesar dari berbagai era dan penjuru dunia.</div>
+        <span class="panel-cta" style="border-color:rgba(251,146,60,0.5);color:#fb923c;">Masuk →</span>
+      </div>
+    </div>
+
+  </div><!-- /panels -->
+
+  <footer class="home-footer">
+    <div class="by-credit">
+      by <strong>Achmad Jawwad Jatmika</strong>
+      <span style="font-size:0.8rem; color:rgba(26,31,28,0.45); font-family:'Cormorant Garamond',serif; font-style:italic; margin-left:0.5rem;">— Mahasiswa Ushuluddin</span>
+    </div>
+    <div class="by-univ">Al-Azhar University · Cairo</div>
+  </footer>
+
+  <!-- IG Follow Bar -->
+  <div class="ig-follow-bar">
+    <div class="ig-follow-left">
+      <div class="ig-avatar">📸</div>
+      <div>
+        <div class="ig-info-name">Achmad Jawwad Jatmika</div>
+        <div class="ig-info-handle">@michoahmad1722 · Instagram</div>
+      </div>
+    </div>
+    <a class="ig-follow-btn" href="https://www.instagram.com/michoahmad1722?igsh=Y2t1MHE3eDJqbGd0" target="_blank" rel="noopener">
+      ❤️ Follow di Instagram
+    </a>
+  </div>
+
+</div><!-- /home -->
+
+
+<!-- ══════════════════════════════════════
+     PAGE 1: SEJARAH
+══════════════════════════════════════ -->
+<div id="p1" class="page">
+  <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <div class="page-hero ph-blue">
+    <div class="page-label">Jendela Pertama</div>
+    <h1 class="page-title">Sejarah <span style="color:var(--blue3)">Filsafat</span></h1>
+    <div class="page-divider"></div>
+    <p class="page-subtitle">Perjalanan akal budi manusia selama 2.600 tahun — dari tepian Laut Aegea hingga era digital.</p>
+  </div>
+  <div class="page-body">
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-era">±600–400 SM</div><div class="tl-title">Filsafat Pra-Sokrates</div><div class="tl-body">Para filsuf pertama Yunani — Thales, Anaximander, Heraclitus, Parmenides — berusaha menjelaskan alam semesta tanpa mitos. Thales: air adalah dasar segalanya. Heraclitus: segala sesuatu mengalir (<em>panta rhei</em>). Parmenides: perubahan hanyalah ilusi, realitas adalah Yang Satu yang kekal.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--blue3);box-shadow:0 0 0 2px var(--blue3);"></div><div class="tl-era">±470–322 SM</div><div class="tl-title">Era Klasik — Sokrates, Plato, Aristoteles</div><div class="tl-body">Sokrates: metode dialog kritis (elenktik) untuk mencari kebenaran. Dihukum mati 399 SM. Plato mendirikan Akademi Athena dan mengembangkan Teori Bentuk (Forms). Aristoteles, murid Plato dan guru Aleksander Agung, membangun sistem filsafat paling komprehensif: logika, fisika, etika, politik, biologi.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--green3);box-shadow:0 0 0 2px var(--green3);"></div><div class="tl-era">±300 SM – 500 M</div><div class="tl-title">Filsafat Helenistik & Romawi</div><div class="tl-body">Stoikisme (Epiktetos, Marcus Aurelius): kebajikan adalah satu-satunya kebaikan sejati. Epikureanisme: ketenangan jiwa (<em>ataraxia</em>). Skeptisisme: meragukan semua klaim pengetahuan. Neoplatonisme Plotinus mempengaruhi teologi Kristen dan Islam awal.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-era">500–1400 M</div><div class="tl-title">Filsafat Abad Pertengahan</div><div class="tl-body">Agustinus memadukan Platonisme dengan Kekristenan. Thomas Aquinas mensintesis Aristoteles dengan teologi Katolik. Di dunia Islam, Al-Kindi, Al-Farabi, Ibn Sina, Ibn Rushd mengembangkan filsafat besar dan mentransmisikan warisan Yunani ke Eropa melalui terjemahan Arab-Latin.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--blue3);box-shadow:0 0 0 2px var(--blue3);"></div><div class="tl-era">1400–1700 M</div><div class="tl-title">Renaisans & Awal Modernitas</div><div class="tl-body">Renaisans mengembalikan minat pada manusia dan alam. Descartes: "Cogito ergo sum" — fondasi filsafat modern. Bacon memproklamasikan metode empiris. Spinoza membangun sistem etika geometris. Leibniz menciptakan kalkulus dan monadologi.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--green3);box-shadow:0 0 0 2px var(--green3);"></div><div class="tl-era">1600–1800 M</div><div class="tl-title">Empirisme, Rasionalisme & Pencerahan</div><div class="tl-body">Locke, Berkeley, Hume membangun empirisme British. Kant: "Revolusi Copernican" — pikiran secara aktif membentuk pengalaman. Imperatif Kategoris sebagai fondasi etika. Pencerahan Prancis (Voltaire, Rousseau) membawa sekularisme dan hak asasi manusia.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-era">1800–1900 M</div><div class="tl-title">Idealisme Jerman, Marx & Nietzsche</div><div class="tl-body">Hegel: dialektika roh (Geist) yang monumental. Marx membalik Hegel — kondisi material menggerakkan sejarah. Nietzsche: "Tuhan sudah mati," Übermensch, kehendak untuk berkuasa. Kierkegaard meletakkan benih eksistensialisme.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--blue3);box-shadow:0 0 0 2px var(--blue3);"></div><div class="tl-era">1900–2000 M</div><div class="tl-title">Abad ke-20 — Analitik & Kontinental</div><div class="tl-body">Filsafat Analitik (Russell, Wittgenstein, Frege): logika dan bahasa. Filsafat Kontinental (Heidegger, Sartre, Merleau-Ponty): eksistensi dan fenomenologi. Eksistensialisme, Pragmatisme Amerika, Postmodernisme (Derrida, Foucault).</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--green3);box-shadow:0 0 0 2px var(--green3);"></div><div class="tl-era">2000 – Kini</div><div class="tl-title">Filsafat Kontemporer</div><div class="tl-body">Etika kecerdasan buatan, filsafat pikiran, filsafat lingkungan, etika biomedis, filsafat gender. Pertanyaan tentang kesadaran mesin dan krisis ekologi menjadi isu filosofis paling mendesak abad ini.</div></div>
+    </div>
+  </div>
+  <div class="comment-section">
+    <div class="comment-title">Diskusi</div>
+    <div class="comment-subtitle">Tulis pemikiran Anda tentang sejarah filsafat</div>
+    <div class="comment-divider"></div>
+    <div class="comment-form">
+      <div class="comment-inputs">
+        <input class="comment-input" id="cn1" type="text" placeholder="Nama Anda" maxlength="40"/>
+        <input class="comment-input" id="ce1" type="text" placeholder="Email (opsional)" maxlength="60"/>
+      </div>
+      <textarea class="comment-textarea" id="ct1" placeholder="Tulis komentar Anda…"></textarea>
+      <button class="comment-submit" onclick="addComment('p1','cn1','ct1','cl1')">Kirim Komentar →</button>
+    </div>
+    <div class="comment-list" id="cl1"><div class="comment-empty">Jadilah yang pertama berkomentar.</div></div>
+  </div>
+  <div class="page-footer">Φ · Sejarah Filsafat · by Achmad Jawwad Jatmika · Al-Azhar University</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 2: MAZHAB
+══════════════════════════════════════ -->
+<div id="p2" class="page">
+  <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <div class="page-hero ph-green">
+    <div class="page-label">Jendela Kedua</div>
+    <h1 class="page-title">Mazhab-Mazhab <span style="color:var(--green3)">Filsafat</span></h1>
+    <div class="page-divider"></div>
+    <p class="page-subtitle">Aliran-aliran pemikiran besar yang menjawab pertanyaan terdalam tentang realitas, pengetahuan, dan cara hidup.</p>
+  </div>
+  <div class="page-body">
+    <div class="mazhab-grid">
+      <div class="mcard"><span class="mcard-icon">💎</span><div class="mcard-name">Idealisme</div><div class="mcard-origin">Yunani → Jerman</div><div class="mcard-desc">Realitas pada dasarnya bersifat mental. Dunia fisik bergantung pada pikiran atau roh. Idealisme Jerman (Hegel) menjadikan Roh Mutlak sebagai dasar segala sesuatu yang berkembang melalui dialektika tesis-antitesis-sintesis.</div><div class="mcard-tokoh">Plato · Kant · Fichte · Hegel · Berkeley</div></div>
+      <div class="mcard" style="border-top-color:var(--blue3);"><span class="mcard-icon">⚙️</span><div class="mcard-name">Materialisme</div><div class="mcard-origin">Yunani → Marxisme</div><div class="mcard-desc">Hanya materi yang ada. Kesadaran adalah produk proses fisik otak. Materialisme historis Marx: kondisi ekonomi menentukan hukum, agama, dan budaya. Perubahan sosial terjadi lewat konflik kelas.</div><div class="mcard-tokoh">Democritus · Epicurus · Marx · Engels</div></div>
+      <div class="mcard"><span class="mcard-icon">🔬</span><div class="mcard-name">Empirisme</div><div class="mcard-origin">Inggris, abad 17–18</div><div class="mcard-desc">Pengetahuan semata-mata berasal dari pengalaman indrawi. Pikiran awalnya <em>tabula rasa</em>. Hume: sebab-akibat hanya kebiasaan mental. Dasar bagi perkembangan metode ilmiah modern.</div><div class="mcard-tokoh">Bacon · Locke · Hume · Berkeley</div></div>
+      <div class="mcard" style="border-top-color:var(--blue3);"><span class="mcard-icon">💡</span><div class="mcard-name">Rasionalisme</div><div class="mcard-origin">Eropa Kontinental, abad 17</div><div class="mcard-desc">Akal adalah sumber utama pengetahuan. Pengetahuan apriori (sebelum pengalaman) dimungkinkan melalui intuisi dan deduksi. Matematika adalah model ideal pengetahuan yang pasti.</div><div class="mcard-tokoh">Descartes · Spinoza · Leibniz</div></div>
+      <div class="mcard"><span class="mcard-icon">🌊</span><div class="mcard-name">Eksistensialisme</div><div class="mcard-origin">Eropa, abad 19–20</div><div class="mcard-desc">"Eksistensi mendahului esensi" — manusia mendefinisikan dirinya melalui pilihan dan tindakan. Kebebasan adalah beban sekaligus kemuliaan. Kecemasan (<em>angst</em>) adalah kondisi dasar keberadaan yang sadar.</div><div class="mcard-tokoh">Kierkegaard · Nietzsche · Heidegger · Sartre · Camus</div></div>
+      <div class="mcard" style="border-top-color:var(--blue3);"><span class="mcard-icon">👁️</span><div class="mcard-name">Fenomenologi</div><div class="mcard-origin">Jerman–Prancis, abad 20</div><div class="mcard-desc">Kembali ke "hal-hal itu sendiri" — mengkaji struktur pengalaman sadar tanpa asumsi teoritis (<em>epoché</em>). Kesadaran selalu terarah pada sesuatu (<em>intentionality</em>). Dasar bagi psikologi humanistik.</div><div class="mcard-tokoh">Husserl · Heidegger · Merleau-Ponty · Sartre</div></div>
+      <div class="mcard"><span class="mcard-icon">🔧</span><div class="mcard-name">Pragmatisme</div><div class="mcard-origin">Amerika, abad 19–20</div><div class="mcard-desc">Nilai suatu ide ditentukan oleh konsekuensi praktisnya. Kebenaran adalah apa yang "berhasil" dalam praktik. Berpengaruh besar dalam pendidikan, hukum, dan reformasi sosial Amerika.</div><div class="mcard-tokoh">Peirce · William James · Dewey · Rorty</div></div>
+      <div class="mcard" style="border-top-color:var(--blue3);"><span class="mcard-icon">🌀</span><div class="mcard-name">Postmodernisme</div><div class="mcard-origin">Prancis–Global, abad 20</div><div class="mcard-desc">Menolak narasi besar dan kebenaran universal. Menekankan pluralitas perspektif. Dekonstruksi Derrida: semua teks mengandung kontradiksi tersembunyi. Foucault: pengetahuan adalah bentuk kekuasaan.</div><div class="mcard-tokoh">Derrida · Foucault · Lyotard · Baudrillard</div></div>
+      <div class="mcard"><span class="mcard-icon">⚖️</span><div class="mcard-name">Stoikisme</div><div class="mcard-origin">Yunani–Romawi, 300 SM</div><div class="mcard-desc">Kebajikan adalah satu-satunya kebaikan sejati. Bedakan apa yang dalam kendalimu (pikiran, sikap) dan yang tidak. Hidup selaras dengan alam dan nalar universal (<em>logos</em>). Sangat relevan hingga hari ini.</div><div class="mcard-tokoh">Zeno · Epiktetos · Marcus Aurelius · Seneca</div></div>
+      <div class="mcard" style="border-top-color:var(--blue3);"><span class="mcard-icon">🔎</span><div class="mcard-name">Filsafat Analitik</div><div class="mcard-origin">Inggris–Amerika, abad 20</div><div class="mcard-desc">Menekankan kejelasan konseptual, analisis logis bahasa, dan argumen ketat. Banyak masalah filsafat sebenarnya adalah kekacauan bahasa yang perlu diklarifikasi.</div><div class="mcard-tokoh">Frege · Russell · Wittgenstein · Quine</div></div>
+      <div class="mcard"><span class="mcard-icon">☯️</span><div class="mcard-name">Filsafat Timur</div><div class="mcard-origin">India, China, Jepang</div><div class="mcard-desc">Tradisi beragam: Vedanta, Buddhisme, Konfusianisme, Taoisme, Zen. Tidak memisahkan filsafat dari spiritualitas dan cara hidup. Menekankan harmoni, bukan dominasi atas alam.</div><div class="mcard-tokoh">Konfusius · Lao Tzu · Buddha · Nagarjuna · Shankara</div></div>
+      <div class="mcard" style="border-top-color:var(--blue3);"><span class="mcard-icon">🌿</span><div class="mcard-name">Naturalisme</div><div class="mcard-origin">Modern, abad 19–20</div><div class="mcard-desc">Semua fenomena dapat dijelaskan melalui metode ilmu alam. Menolak entitas supranatural. Filsafat adalah kelanjutan ilmu pengetahuan, bukan fondasinya (Quine).</div><div class="mcard-tokoh">Darwin · Quine · Dennett · Churchland</div></div>
+    </div>
+  </div>
+  <div class="comment-section">
+    <div class="comment-title">Diskusi</div>
+    <div class="comment-subtitle">Aliran mana yang paling kamu minati?</div>
+    <div class="comment-divider"></div>
+    <div class="comment-form">
+      <div class="comment-inputs">
+        <input class="comment-input" id="cn2" type="text" placeholder="Nama Anda" maxlength="40"/>
+        <input class="comment-input" id="ce2" type="text" placeholder="Email (opsional)" maxlength="60"/>
+      </div>
+      <textarea class="comment-textarea" id="ct2" placeholder="Tulis komentar Anda…"></textarea>
+      <button class="comment-submit" onclick="addComment('p2','cn2','ct2','cl2')">Kirim Komentar →</button>
+    </div>
+    <div class="comment-list" id="cl2"><div class="comment-empty">Jadilah yang pertama berkomentar.</div></div>
+  </div>
+  <div class="page-footer">Φ · Mazhab Filsafat · by Achmad Jawwad Jatmika · Al-Azhar University</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 3: FILSUF & QUOTES
+══════════════════════════════════════ -->
+<div id="p3" class="page">
+  <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <div class="page-hero ph-blue">
+    <div class="page-label">Jendela Ketiga</div>
+    <h1 class="page-title">Para Filsuf & <span style="color:var(--blue3)">Kata-Katanya</span></h1>
+    <div class="page-divider"></div>
+    <p class="page-subtitle">Kutipan-kutipan abadi dari pikiran terbesar yang pernah hidup di muka bumi.</p>
+  </div>
+  <div class="page-body">
+    <div class="filsuf-grid">
+      <div class="fcard"><div class="fcard-initial">S</div><div class="fcard-period">470–399 SM · Yunani</div><div class="fcard-name">Sokrates</div><div class="fcard-origin">Athena, Yunani Kuno</div><div class="fcard-quote">"Kehidupan yang tidak direnungkan tidak layak untuk dijalani."</div><div class="fcard-bio">Tidak meninggalkan tulisan. Melalui dialog Plato, mengajarkan bahwa kebijaksanaan sejati dimulai dari kesadaran akan ketidaktahuan diri sendiri. Dihukum mati karena dianggap merusak moral pemuda.</div></div>
+      <div class="fcard"><div class="fcard-initial">P</div><div class="fcard-period">428–348 SM · Yunani</div><div class="fcard-name">Plato</div><div class="fcard-origin">Athena, Yunani Kuno</div><div class="fcard-quote">"Di dunia pengetahuan, yang terakhir dilihat adalah ide Kebaikan — dan hanya dengan susah payah."</div><div class="fcard-bio">Murid Sokrates, guru Aristoteles. Mendirikan Akademi Athena. Teori Bentuk: di balik dunia material yang fana terdapat dunia ide yang abadi dan sempurna.</div></div>
+      <div class="fcard"><div class="fcard-initial">A</div><div class="fcard-period">384–322 SM · Makedonia</div><div class="fcard-name">Aristoteles</div><div class="fcard-origin">Stagira, Makedonia</div><div class="fcard-quote">"Kita adalah apa yang berulang kali kita lakukan. Keunggulan adalah kebiasaan, bukan tindakan sesaat."</div><div class="fcard-bio">Guru Aleksander Agung. Membangun sistem filsafat paling komprehensif dalam sejarah. Pendiri logika formal dan biologi sebagai ilmu sistematik.</div></div>
+      <div class="fcard"><div class="fcard-initial">M</div><div class="fcard-period">121–180 M · Romawi</div><div class="fcard-name">Marcus Aurelius</div><div class="fcard-origin">Roma, Kekaisaran Romawi</div><div class="fcard-quote">"Hambatan untuk bertindak memajukan tindakan. Apa yang berdiri di jalan menjadi jalan itu sendiri."</div><div class="fcard-bio">Kaisar Romawi sekaligus filsuf Stoik. <em>Meditations</em> adalah jurnal pribadi tentang penguasaan diri — ditulis bukan untuk diterbitkan, melainkan untuk dirinya sendiri.</div></div>
+      <div class="fcard"><div class="fcard-initial">D</div><div class="fcard-period">1596–1650 · Prancis</div><div class="fcard-name">René Descartes</div><div class="fcard-origin">La Haye, Prancis</div><div class="fcard-quote">"Cogito, ergo sum — Aku berpikir, maka aku ada."</div><div class="fcard-bio">"Bapak Filsafat Modern." Melalui keraguan metodis mencari satu kepastian yang tidak dapat diragukan: keberadaan diri yang sedang meragukan.</div></div>
+      <div class="fcard"><div class="fcard-initial">K</div><div class="fcard-period">1724–1804 · Prusia</div><div class="fcard-name">Immanuel Kant</div><div class="fcard-origin">Königsberg, Prusia</div><div class="fcard-quote">"Dua hal mengisi pikiran dengan kekaguman yang selalu baru: langit berbintang di atasku dan hukum moral di dalamku."</div><div class="fcard-bio">Melakukan "Revolusi Copernican" dalam filsafat. Imperatif Kategoris: fondasi etika deontologis modern yang berlaku universal.</div></div>
+      <div class="fcard"><div class="fcard-initial">N</div><div class="fcard-period">1844–1900 · Jerman</div><div class="fcard-name">Friedrich Nietzsche</div><div class="fcard-origin">Röcken, Jerman</div><div class="fcard-quote">"Yang tidak membunuhku membuatku lebih kuat."</div><div class="fcard-bio">Mengguncang fondasi moral Barat. Mengkritik nihilisme sambil mencari cara melampaui nihilisme. Ide Übermensch: tentang penciptaan nilai-nilai baru, bukan superioritas ras.</div></div>
+      <div class="fcard"><div class="fcard-initial">S</div><div class="fcard-period">1905–1980 · Prancis</div><div class="fcard-name">Jean-Paul Sartre</div><div class="fcard-origin">Paris, Prancis</div><div class="fcard-quote">"Manusia dikutuk untuk bebas — ia bertanggung jawab atas segala yang dilakukannya."</div><div class="fcard-bio">Tokoh utama Eksistensialisme. Menolak Nobel Sastra 1964. Kebebasan radikal berarti tidak ada alibi, tidak ada takdir yang bisa dijadikan alasan.</div></div>
+      <div class="fcard"><div class="fcard-initial">S</div><div class="fcard-period">1908–1986 · Prancis</div><div class="fcard-name">Simone de Beauvoir</div><div class="fcard-origin">Paris, Prancis</div><div class="fcard-quote">"Seseorang tidak dilahirkan sebagai perempuan — ia menjadi perempuan."</div><div class="fcard-bio">Filsuf eksistensialis dan feminis. <em>The Second Sex</em> (1949) menjadi teks fondasi feminisme modern — menganalisis "perempuan" sebagai konstruksi sosial-historis.</div></div>
+      <div class="fcard"><div class="fcard-initial">C</div><div class="fcard-period">1913–1960 · Aljazair</div><div class="fcard-name">Albert Camus</div><div class="fcard-origin">Mondovi, Aljazair</div><div class="fcard-quote">"Kita harus membayangkan Sisifus dalam keadaan bahagia."</div><div class="fcard-bio">Filsuf Absurdisme. Manusia mencari makna di alam semesta yang bungkam. Jawabannya: pemberontakan — terus hidup dan menciptakan makna meskipun tahu itu absurd.</div></div>
+      <div class="fcard"><div class="fcard-initial">W</div><div class="fcard-period">1889–1951 · Austria</div><div class="fcard-name">Ludwig Wittgenstein</div><div class="fcard-origin">Wina, Austria</div><div class="fcard-quote">"Batas bahasaku adalah batas duniaku."</div><div class="fcard-bio">Mengguncang filsafat dua kali dengan pemikiran yang saling bertolak belakang — dari logika formal ke "permainan bahasa" sosial sebagai sumber makna.</div></div>
+      <div class="fcard"><div class="fcard-initial">H</div><div class="fcard-period">1770–1831 · Jerman</div><div class="fcard-name">G.W.F. Hegel</div><div class="fcard-origin">Stuttgart, Jerman</div><div class="fcard-quote">"Yang nyata adalah yang rasional; yang rasional adalah yang nyata."</div><div class="fcard-bio">Mengembangkan dialektika sebagai metode pemikiran dan proses sejarah. <em>Phenomenology of Spirit</em> melacak perkembangan kesadaran menuju Roh Mutlak. Mempengaruhi Marx, Sartre, hingga Derrida.</div></div>
+    </div>
+  </div>
+  <div class="comment-section">
+    <div class="comment-title">Diskusi</div>
+    <div class="comment-subtitle">Siapa filsuf favoritmu?</div>
+    <div class="comment-divider"></div>
+    <div class="comment-form">
+      <div class="comment-inputs">
+        <input class="comment-input" id="cn3" type="text" placeholder="Nama Anda" maxlength="40"/>
+        <input class="comment-input" id="ce3" type="text" placeholder="Email (opsional)" maxlength="60"/>
+      </div>
+      <textarea class="comment-textarea" id="ct3" placeholder="Tulis komentar Anda…"></textarea>
+      <button class="comment-submit" onclick="addComment('p3','cn3','ct3','cl3')">Kirim Komentar →</button>
+    </div>
+    <div class="comment-list" id="cl3"><div class="comment-empty">Jadilah yang pertama berkomentar.</div></div>
+  </div>
+  <div class="page-footer">Φ · Filsuf &amp; Kata-Katanya · by Achmad Jawwad Jatmika · Al-Azhar University</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 4: FILSAFAT ISLAM
+══════════════════════════════════════ -->
+<div id="p4" class="page">
+  <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <div class="page-hero ph-green">
+    <div class="page-label">Jendela Keempat</div>
+    <h1 class="page-title">Filsafat <span style="color:var(--green3)">Islam</span></h1>
+    <div class="page-divider"></div>
+    <p class="page-subtitle">Tradisi intelektual yang menyelamatkan warisan Yunani, melahirkan sains modern, dan mempengaruhi peradaban dunia.</p>
+  </div>
+  <div class="page-body">
+    <div class="islam-intro">
+      <strong style="color:var(--green3); font-family:'Playfair Display',serif; font-size:1.05rem;">Mengapa Filsafat Islam Penting?</strong><br/><br/>
+      Ketika Eropa memasuki Abad Kegelapan, para cendekiawan Muslim di Baghdad, Cordoba, dan Samarkand menerjemahkan, menyimpan, dan mengembangkan warisan intelektual Yunani. Tanpa Bayt al-Hikmah (Rumah Kebijaksanaan) di Baghdad, karya Aristoteles dan Plato mungkin tidak akan pernah sampai ke Renaisans Eropa. Lebih dari sekadar "jembatan," para filsuf Muslim menciptakan pemikiran orisinal yang melampaui sumber-sumber Yunani mereka.
+    </div>
+    <div class="islam-grid">
+      <div class="icard"><div class="icard-period">801–873 M · Baghdad</div><div class="icard-name">Al-Kindi</div><div class="icard-arabic">يعقوب بن إسحاق الكندي</div><div class="icard-desc">"Filsuf Arab pertama." Memimpin gerakan terjemahan di Bayt al-Hikmah. Berargumen filsafat dan agama tidak bertentangan. Menulis lebih dari 260 karya tentang matematika, musik, optika, dan astronomi.</div><div class="icard-pengaruh">↗ Membuka jalan bagi tradisi falsafah Islam selanjutnya</div></div>
+      <div class="icard"><div class="icard-period">872–950 M · Farab</div><div class="icard-name">Al-Farabi</div><div class="icard-arabic">أبو نصر الفارابي</div><div class="icard-desc">"Guru Kedua" setelah Aristoteles. Konsep Negara Utama (<em>Al-Madinah al-Fadilah</em>) terinspirasi <em>Republic</em> Plato namun dengan landasan Islam. Membangun teori musik dan logika yang berpengaruh besar.</div><div class="icard-pengaruh">↗ Mempengaruhi Ibn Sina dan filsafat politik Islam</div></div>
+      <div class="icard"><div class="icard-period">980–1037 M · Bukhara</div><div class="icard-name">Ibn Sina (Avicenna)</div><div class="icard-arabic">أبو علي الحسين بن سينا</div><div class="icard-desc">Polimat terbesar Islam. <em>Al-Qanun fi al-Tibb</em> jadi buku teks kedokteran Eropa selama 600 tahun. Argumen "Man Terbang" mendahului Descartes. Membedakan eksistensi dari esensi — fondasi ontologi abad pertengahan.</div><div class="icard-pengaruh">↗ Kedokteran & ontologi; diterjemahkan ke Latin, mempengaruhi Eropa abad 12–17</div></div>
+      <div class="icard"><div class="icard-period">1058–1111 M · Tus</div><div class="icard-name">Al-Ghazali</div><div class="icard-arabic">أبو حامد محمد الغزالي</div><div class="icard-desc">"Pembela Iman." <em>Tahafut al-Falasifah</em> mengkritik tajam Ibn Sina dan Al-Farabi. <em>Ihya Ulum al-Din</em> adalah sintesis filsafat, teologi, dan tasawuf yang monumental dan berpengaruh hingga kini.</div><div class="icard-pengaruh">↗ Menentukan arah teologi Islam; Aquinas banyak merujuknya</div></div>
+      <div class="icard"><div class="icard-period">1126–1198 M · Cordoba</div><div class="icard-name">Ibn Rushd (Averroes)</div><div class="icard-arabic">أبو الوليد محمد ابن رشد</div><div class="icard-desc">"Komentator Aristoteles." Menulis komentar paling komprehensif atas karya Aristoteles. Menjawab Al-Ghazali dalam <em>Tahafut al-Tahafut</em>. Diterjemahkan ke Latin sebagai "Commentator" — tokoh paling berpengaruh dalam kebangkitan Aristoteles di Eropa.</div><div class="icard-pengaruh">↗ Averroisme Latin; mempengaruhi Thomas Aquinas, Dante, Renaisans Eropa</div></div>
+      <div class="icard"><div class="icard-period">1105–1185 M · Andalusia</div><div class="icard-name">Ibn Tufayl</div><div class="icard-arabic">أبو بكر محمد ابن طفيل</div><div class="icard-desc">Menulis <em>Hayy ibn Yaqzan</em> — novel filsafat pertama dalam sejarah. Seorang anak di pulau terpencil menemukan kebenaran hanya melalui akalnya. Mempengaruhi <em>Robinson Crusoe</em> Defoe dan empirisme Locke.</div><div class="icard-pengaruh">↗ Cikal bakal novel modern; mempengaruhi empirisme Inggris</div></div>
+      <div class="icard"><div class="icard-period">1332–1406 M · Tunisia</div><div class="icard-name">Ibn Khaldun</div><div class="icard-arabic">عبد الرحمن ابن خلدون</div><div class="icard-desc">Pendiri sosiologi dan filsafat sejarah. <em>Muqaddimah</em> menganalisis siklus kebangkitan-kejatuhan peradaban melalui konsep <em>asabiyah</em>. Mendahului Montesquieu, Hegel, dan Marx berabad-abad.</div><div class="icard-pengaruh">↗ Sosiologi modern, filsafat sejarah, ekonomi politik</div></div>
+      <div class="icard"><div class="icard-period">1165–1240 M · Andalusia</div><div class="icard-name">Ibn Arabi</div><div class="icard-arabic">محيي الدين ابن عربي</div><div class="icard-desc">"Al-Shaykh Al-Akbar." Filsuf Sufi terbesar. Doktrin <em>Wahdat al-Wujud</em>: realitas adalah satu, keberagaman hanyalah manifestasi Tuhan. <em>Al-Futuhat al-Makkiyya</em> — ensiklopedia mistisisme terbesar.</div><div class="icard-pengaruh">↗ Tasawuf global; mempengaruhi mistisisme Kristen dan Yahudi abad pertengahan</div></div>
+    </div>
+    <div class="pengaruh-section">
+      <div class="pengaruh-title">🌍 Pengaruh Filsafat Islam terhadap Peradaban Dunia</div>
+      <ul class="pengaruh-list">
+        <li><strong>Penyelamatan Filsafat Yunani</strong>Bayt al-Hikmah menerjemahkan Aristoteles, Plato, Galen saat Eropa mengalami kemunduran. Tanpa ini, Renaisans Eropa mungkin tidak terjadi.</li>
+        <li><strong>Kelahiran Sains Modern</strong>Metode eksperimental Ibn al-Haytham (optika), aljabar Al-Khawarizmi, astronomi Al-Battani, dan kimia Jabir menjadi fondasi sains Eropa abad 16–17.</li>
+        <li><strong>Kebangkitan Aristoteles di Eropa</strong>Terjemahan Latin Ibn Rushd menyebabkan "Averroisme" mewabah di universitas Eropa. Thomas Aquinas menulis <em>Summa Theologica</em> untuk merespons Aristoteles versi Ibn Rushd.</li>
+        <li><strong>Kedokteran Eropa Medieval</strong><em>Canon of Medicine</em> Ibn Sina menjadi buku teks standar di Paris, Bologna, dan Oxford selama lebih dari 600 tahun (hingga abad 17).</li>
+        <li><strong>Sosiologi & Filsafat Sejarah</strong><em>Muqaddimah</em> Ibn Khaldun mendahului sosiologi Comte dan teori siklus Toynbee. Arnold Toynbee menyebutnya "karya ilmu sosial paling besar yang pernah ada."</li>
+        <li><strong>Matematika & Logika</strong>Aljabar (dari <em>al-jabr</em>), algoritma (dari nama Al-Khawarizmi), trigonometri, dan sistem bilangan desimal sampai ke Eropa melalui terjemahan Arab-Latin.</li>
+        <li><strong>Mistisisme & Spiritualitas Global</strong>Tasawuf Ibn Arabi mempengaruhi mistisisme Kristen (Meister Eckhart), Kabbalah Yahudi, dan Rumi yang kini menjadi salah satu karya sastra paling banyak dibaca di dunia.</li>
+        <li><strong>Renaisans Eropa</strong>Melalui Sisilia dan Andalusia, terjemahan Latin karya Islam memicu "Renaissance of the 12th Century" — awal kebangkitan intelektual yang berujung pada Renaisans Italia.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="comment-section">
+    <div class="comment-title">Diskusi</div>
+    <div class="comment-subtitle">Bagikan pandangan Anda tentang filsafat Islam</div>
+    <div class="comment-divider"></div>
+    <div class="comment-form">
+      <div class="comment-inputs">
+        <input class="comment-input" id="cn4" type="text" placeholder="Nama Anda" maxlength="40"/>
+        <input class="comment-input" id="ce4" type="text" placeholder="Email (opsional)" maxlength="60"/>
+      </div>
+      <textarea class="comment-textarea" id="ct4" placeholder="Tulis komentar Anda…"></textarea>
+      <button class="comment-submit" onclick="addComment('p4','cn4','ct4','cl4')">Kirim Komentar →</button>
+    </div>
+    <div class="comment-list" id="cl4"><div class="comment-empty">Jadilah yang pertama berkomentar.</div></div>
+  </div>
+  <div class="page-footer">Φ · Filsafat Islam · by Achmad Jawwad Jatmika · Al-Azhar University</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 5: CABANG FILSAFAT
+══════════════════════════════════════ -->
+<div id="p5" class="page">
+  <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <div class="page-hero ph-purple">
+    <div class="page-label">Jendela Kelima</div>
+    <h1 class="page-title">Cabang-Cabang <span style="color:#9333ea">Filsafat</span></h1>
+    <div class="page-divider"></div>
+    <p class="page-subtitle">Peta wilayah pemikiran filosofis — dari pertanyaan tentang realitas hingga keindahan dan logika.</p>
+  </div>
+  <div class="page-body">
+    <div class="cabang-intro">
+      <strong style="color:#9333ea; font-family:'Playfair Display',serif; font-size:1.05rem;">Filsafat: Satu Pohon, Banyak Cabang</strong><br/><br/>
+      Filsafat bukan satu disiplin tunggal, melainkan sebuah pohon besar dengan banyak cabang yang masing-masing menyelidiki aspek berbeda dari realitas, pengetahuan, dan nilai. Setiap cabang mengajukan pertanyaan mendasar yang tidak bisa dijawab hanya dengan data empiris — mereka membutuhkan penalaran mendalam, argumentasi kritis, dan refleksi konseptual.
+    </div>
+    <div class="cabang-grid">
+      <div class="ccard"><span class="ccard-icon">🌌</span><div class="ccard-name">Metafisika</div><div class="ccard-en">Metaphysics</div><div class="ccard-desc">Cabang paling mendasar: menyelidiki hakikat realitas dan keberadaan. Apa yang sungguh-sungguh ada? Apa hubungan antara pikiran dan materi? Apakah ada Tuhan, jiwa, atau kebebasan kehendak?</div><div class="ccard-pertanyaan">❝ Mengapa ada sesuatu daripada tidak ada apa-apa? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🧠</span><div class="ccard-name">Epistemologi</div><div class="ccard-en">Epistemology</div><div class="ccard-desc">Teori pengetahuan. Apa itu pengetahuan? Bagaimana kita tahu bahwa kita tahu? Apa batas kemampuan akal manusia? Membedakan pengetahuan, kepercayaan, dan kebenaran.</div><div class="ccard-pertanyaan">❝ Apa yang dapat kita ketahui dengan pasti? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">⚖️</span><div class="ccard-name">Etika</div><div class="ccard-en">Ethics / Moral Philosophy</div><div class="ccard-desc">Ilmu tentang baik dan buruk, benar dan salah. Apa yang menjadikan suatu tindakan bermoral? Deontologi (Kant), Konsekuensialisme (Mill), Virtue Ethics (Aristoteles) menawarkan jawaban berbeda.</div><div class="ccard-pertanyaan">❝ Bagaimana seharusnya kita hidup? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🏛️</span><div class="ccard-name">Filsafat Politik</div><div class="ccard-en">Political Philosophy</div><div class="ccard-desc">Landasan teoritis kehidupan bernegara. Apa justifikasi kekuasaan? Apa itu keadilan? Kontrak sosial (Hobbes, Locke, Rousseau), demokrasi, dan kebebasan individu vs. negara.</div><div class="ccard-pertanyaan">❝ Apa negara yang adil itu? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🎨</span><div class="ccard-name">Estetika</div><div class="ccard-en">Aesthetics</div><div class="ccard-desc">Filsafat keindahan dan seni. Apa itu keindahan? Apakah keindahan objektif atau subjektif? Apa yang membedakan seni dari bukan seni? Mengapa seni penting bagi manusia?</div><div class="ccard-pertanyaan">❝ Apakah keindahan ada di luar mata yang memandang? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🔣</span><div class="ccard-name">Logika</div><div class="ccard-en">Logic</div><div class="ccard-desc">Ilmu tentang penalaran yang valid. Fondasi semua argumen filsafat dan ilmu pengetahuan. Logika formal (Aristoteles → Frege), logika simbolik, silogisme, dan inferensi deduktif-induktif.</div><div class="ccard-pertanyaan">❝ Apa yang menjadikan sebuah argumen valid? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🗣️</span><div class="ccard-name">Filsafat Bahasa</div><div class="ccard-en">Philosophy of Language</div><div class="ccard-desc">Bagaimana bahasa memberi makna? Hubungan kata dan dunia. Teori acuan (Frege, Russell), teori permainan bahasa (Wittgenstein), dan pragmatik (Austin, Searle). Apakah bahasa membentuk realitas?</div><div class="ccard-pertanyaan">❝ Bagaimana kata-kata memiliki makna? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🧬</span><div class="ccard-name">Filsafat Pikiran</div><div class="ccard-en">Philosophy of Mind</div><div class="ccard-desc">Masalah jiwa-tubuh (mind-body problem). Apa itu kesadaran? Bisakah mesin berpikir? Dualisme (Descartes), fungsionalisme, fisikalisme, dan perdebatan tentang qualia dan zombie filosofis.</div><div class="ccard-pertanyaan">❝ Apa itu kesadaran dan mengapa ada? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🔬</span><div class="ccard-name">Filsafat Ilmu</div><div class="ccard-en">Philosophy of Science</div><div class="ccard-desc">Menyelidiki fondasi, metode, dan implikasi ilmu pengetahuan. Apa yang membedakan sains dari non-sains? Falsifikasionisme Popper, struktur revolusi ilmiah Kuhn, realisme ilmiah.</div><div class="ccard-pertanyaan">❝ Apa yang membuat penjelasan ilmiah valid? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🕌</span><div class="ccard-name">Filsafat Agama</div><div class="ccard-en">Philosophy of Religion</div><div class="ccard-desc">Mengkaji klaim-klaim keagamaan secara rasional. Argumen ontologis, kosmologis, dan teleologis tentang Tuhan. Masalah kejahatan, hubungan iman dan akal, serta pengalaman religius.</div><div class="ccard-pertanyaan">❝ Apakah kepercayaan kepada Tuhan rasional? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">🌿</span><div class="ccard-name">Filsafat Lingkungan</div><div class="ccard-en">Environmental Philosophy</div><div class="ccard-desc">Hubungan etis manusia dengan alam. Apakah alam memiliki nilai intrinsik? Deep ecology vs. anthropocentrisme. Tanggung jawab generasi kini terhadap generasi mendatang dan krisis ekologi.</div><div class="ccard-pertanyaan">❝ Apa kewajiban moral kita kepada alam? ❞</div></div>
+      <div class="ccard"><span class="ccard-icon">⚕️</span><div class="ccard-name">Etika Biomedis</div><div class="ccard-en">Bioethics</div><div class="ccard-desc">Dilema moral dalam kedokteran dan biologi. Hak pasien, euthanasia, rekayasa genetika, kloning, distribusi sumber daya kesehatan. Prinsip otonomi, beneficence, non-maleficence, keadilan.</div><div class="ccard-pertanyaan">❝ Di mana batas etika dalam intervensi ilmu kehidupan? ❞</div></div>
+    </div>
+  </div>
+  <div class="comment-section">
+    <div class="comment-title">Diskusi</div>
+    <div class="comment-subtitle">Tinggalkan pemikiran Anda</div>
+    <div class="comment-divider"></div>
+    <div class="comment-form">
+      <div class="comment-inputs">
+        <input class="comment-input" id="cn5" type="text" placeholder="Nama Anda" maxlength="40"/>
+        <input class="comment-input" id="ce5" type="text" placeholder="Email (opsional)" maxlength="60"/>
+      </div>
+      <textarea class="comment-textarea" id="ct5" placeholder="Tulis komentar atau pertanyaan filsafat Anda…"></textarea>
+      <button class="comment-submit" onclick="addComment('p5','cn5','ct5','cl5')">Kirim Komentar →</button>
+    </div>
+    <div class="comment-list" id="cl5">
+      <div class="comment-empty">Jadilah yang pertama berkomentar tentang cabang filsafat ini.</div>
+    </div>
+  </div>
+  <div class="page-footer">Φ · Cabang Filsafat · by Achmad Jawwad Jatmika · Al-Azhar University</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 6: TOKOH FILSAFAT DUNIA
+══════════════════════════════════════ -->
+<div id="p6" class="page">
+  <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <div class="page-hero ph-orange">
+    <div class="page-label">Jendela Keenam</div>
+    <h1 class="page-title">Tokoh Filsafat <span style="color:#ea6c00">Dunia</span></h1>
+    <div class="page-divider"></div>
+    <p class="page-subtitle">Profil lengkap pemikir-pemikir terbesar yang mengubah cara manusia memandang dirinya dan dunia.</p>
+  </div>
+  <div class="page-body">
+    <div class="tokoh-filter">
+      <button class="filter-btn active" onclick="filterTokoh('semua',this)">Semua Era</button>
+      <button class="filter-btn" onclick="filterTokoh('kuno',this)">Yunani Kuno</button>
+      <button class="filter-btn" onclick="filterTokoh('modern',this)">Modern</button>
+      <button class="filter-btn" onclick="filterTokoh('kontemporer',this)">Kontemporer</button>
+      <button class="filter-btn" onclick="filterTokoh('timur',this)">Timur</button>
+    </div>
+    <div class="tokoh-grid" id="tokoh-grid">
+      <div class="tcard" data-era="kuno"><div class="tcard-initial">S</div><div class="tcard-era">470–399 SM · Yunani</div><div class="tcard-name">Sokrates</div><div class="tcard-asal">Athena, Yunani Kuno</div><div class="tcard-badge">Etika · Epistemologi</div><div class="tcard-quote">"Kehidupan yang tidak direnungkan tidak layak untuk dijalani."</div><div class="tcard-bio">Bapak filsafat Barat. Tidak menulis satu pun karya — ajarannya hidup melalui dialog Plato. Metode elenktik: bertanya terus hingga lawan bicara sadar ketidaktahuannya. Dihukum mati 399 SM demi kebebasan berpikir.</div></div>
+      <div class="tcard" data-era="kuno"><div class="tcard-initial">P</div><div class="tcard-era">428–348 SM · Yunani</div><div class="tcard-name">Plato</div><div class="tcard-asal">Athena, Yunani Kuno</div><div class="tcard-badge">Metafisika · Politik</div><div class="tcard-quote">"Di dunia pengetahuan, Ide Kebaikan adalah yang paling tinggi."</div><div class="tcard-bio">Murid Sokrates, guru Aristoteles. Pendiri Akademi Athena. Teori Bentuk (Forms): di balik dunia material yang fana terdapat dunia ide yang abadi dan sempurna. <em>Republic</em>-nya adalah cetak biru negara ideal pertama dalam sejarah.</div></div>
+      <div class="tcard" data-era="kuno"><div class="tcard-initial">A</div><div class="tcard-era">384–322 SM · Makedonia</div><div class="tcard-name">Aristoteles</div><div class="tcard-asal">Stagira, Makedonia</div><div class="tcard-badge">Logika · Etika · Ilmu Alam</div><div class="tcard-quote">"Manusia adalah hewan politik."</div><div class="tcard-bio">Ensiklopedis terbesar Yunani. Membangun sistem filsafat paling komprehensif: logika, fisika, biologi, etika, politik, retorika, puisi. Guru Aleksander Agung. Pendiri Lyceum. Karyanya mendominasi pemikiran Eropa selama 1.800 tahun.</div></div>
+      <div class="tcard" data-era="kuno"><div class="tcard-initial">E</div><div class="tcard-era">341–270 SM · Yunani</div><div class="tcard-name">Epikuros</div><div class="tcard-asal">Samos, Yunani</div><div class="tcard-badge">Etika · Kebahagiaan</div><div class="tcard-quote">"Kematian bukanlah sesuatu bagi kita — ketika kita ada, kematian belum datang; ketika kematian datang, kita tidak ada."</div><div class="tcard-bio">Pendiri Epikureanisme. Kebahagiaan (<em>eudaimonia</em>) adalah ataraxia — ketenangan jiwa yang bebas dari ketakutan. Mendirikan komunitas filosofis "Taman" di Athena. Materialisme atomistik sebagai landasan etikanya.</div></div>
+      <div class="tcard" data-era="modern"><div class="tcard-initial">D</div><div class="tcard-era">1596–1650 · Prancis</div><div class="tcard-name">René Descartes</div><div class="tcard-asal">La Haye, Prancis</div><div class="tcard-badge">Epistemologi · Metafisika</div><div class="tcard-quote">"Cogito, ergo sum — Aku berpikir, maka aku ada."</div><div class="tcard-bio">"Bapak Filsafat Modern." Melalui keraguan metodis (meragukan segalanya) mencari satu kepastian yang tak terbantahkan. Dualisme pikiran-tubuh. Menciptakan sistem koordinat Kartesius — jembatan antara matematika dan geometri.</div></div>
+      <div class="tcard" data-era="modern"><div class="tcard-initial">J</div><div class="tcard-era">1632–1704 · Inggris</div><div class="tcard-name">John Locke</div><div class="tcard-asal">Wrington, Inggris</div><div class="tcard-badge">Epistemologi · Politik</div><div class="tcard-quote">"Pikiran pada awalnya adalah selembar kertas putih, kosong dari segala karakter."</div><div class="tcard-bio">Bapak Empirisme dan Liberalisme Klasik. Pikiran sebagai <em>tabula rasa</em>. Teori hak-hak alami (hidup, kebebasan, properti) mempengaruhi Deklarasi Kemerdekaan Amerika dan Revolusi Prancis secara langsung.</div></div>
+      <div class="tcard" data-era="modern"><div class="tcard-initial">I</div><div class="tcard-era">1724–1804 · Prusia</div><div class="tcard-name">Immanuel Kant</div><div class="tcard-asal">Königsberg, Prusia</div><div class="tcard-badge">Epistemologi · Etika</div><div class="tcard-quote">"Dua hal mengisi pikiranku dengan kekaguman: langit berbintang di atasku dan hukum moral di dalamku."</div><div class="tcard-bio">Melakukan "Revolusi Copernican" dalam filsafat — pikiran secara aktif membentuk pengalaman, bukan pasif menerimanya. Imperatif Kategoris: bertindaklah hanya berdasarkan prinsip yang bisa kamu universalkan. Tidak pernah meninggalkan Königsberg.</div></div>
+      <div class="tcard" data-era="modern"><div class="tcard-initial">F</div><div class="tcard-era">1844–1900 · Jerman</div><div class="tcard-name">Friedrich Nietzsche</div><div class="tcard-asal">Röcken, Jerman</div><div class="tcard-badge">Etika · Metafisika</div><div class="tcard-quote">"Yang tidak membunuhku membuatku lebih kuat."</div><div class="tcard-bio">Palu bagi semua berhala. "Tuhan sudah mati" bukan proklamasi ateis, melainkan krisis makna Barat. Übermensch: bukan superioritas ras, melainkan manusia yang menciptakan nilai-nilainya sendiri. Mati dalam kegilaan, gagasannya bertahan selamanya.</div></div>
+      <div class="tcard" data-era="modern"><div class="tcard-initial">S</div><div class="tcard-era">1905–1980 · Prancis</div><div class="tcard-name">Jean-Paul Sartre</div><div class="tcard-asal">Paris, Prancis</div><div class="tcard-badge">Eksistensialisme</div><div class="tcard-quote">"Eksistensi mendahului esensi."</div><div class="tcard-bio">Raja Eksistensialisme. Manusia dikutuk untuk bebas — tidak ada esensi yang ditetapkan sebelum pilihan. Menolak Nobel Sastra 1964 karena tidak mau terikat institusi. Bersama Beauvoir mendominasi intelektual Paris pasca-PD II.</div></div>
+      <div class="tcard" data-era="modern"><div class="tcard-initial">H</div><div class="tcard-era">1889–1976 · Jerman</div><div class="tcard-name">Martin Heidegger</div><div class="tcard-asal">Meßkirch, Jerman</div><div class="tcard-badge">Fenomenologi · Eksistensialisme</div><div class="tcard-quote">"Bahasa adalah rumah Keberadaan."</div><div class="tcard-bio">Merevolusi cara kita bertanya tentang "Keberadaan" (<em>Sein</em>). <em>Being and Time</em> (1927): manusia sebagai <em>Dasein</em> — ada-di-dunia yang selalu sudah terlempar ke konteksnya. Pengaruh besarnya tersebut oleh kontroversi keterlibatannya dengan Nazisme.</div></div>
+      <div class="tcard" data-era="modern"><div class="tcard-initial">M</div><div class="tcard-era">1926–1984 · Prancis</div><div class="tcard-name">Michel Foucault</div><div class="tcard-asal">Poitiers, Prancis</div><div class="tcard-badge">Filsafat Politik · Sejarah</div><div class="tcard-quote">"Pengetahuan adalah kekuasaan."</div><div class="tcard-bio">Arkeolog pengetahuan dan genealogis kekuasaan. Menganalisis bagaimana institusi (penjara, rumah sakit jiwa, sekolah) menciptakan dan mendisiplinkan subjek. <em>Discipline and Punish</em>, <em>The Order of Things</em> — karya yang mengubah ilmu sosial global.</div></div>
+      <div class="tcard"<div class="tcard" data-era="kontemporer"><div class="tcard-initial">D</div><div class="tcard-era">Lahir 1966 · Australia</div><div class="tcard-name">David Chalmers</div><div class="tcard-asal">Sydney, Australia</div><div class="tcard-badge">Filsafat Pikiran · Kesadaran</div><div class="tcard-quote">"Mengapa ada pengalaman subjektif sama sekali? Itulah masalah yang sulit."</div><div class="tcard-bio">Pencetus "The Hard Problem of Consciousness" — membedakan masalah mudah (menjelaskan fungsi kognitif) dari masalah sulit (mengapa ada pengalaman fenomenal/qualia). Karya utama: <em>The Conscious Mind</em> (1996). Salah satu filsuf pikiran paling berpengaruh abad ke-21.</div></div>
+<div class="tcard" data-era="kontemporer"><div class="tcard-initial">G</div><div class="tcard-era">Lahir 1968 · Amerika</div><div class="tcard-name">Graham Harman</div><div class="tcard-asal">Iowa, Amerika Serikat</div><div class="tcard-badge">Metafisika · Ontologi</div><div class="tcard-quote">"Objek-objek selalu menarik diri dari setiap relasi — mereka tidak pernah sepenuhnya hadir."</div><div class="tcard-bio">Pendiri Ontologi Berorientasi Objek (OOO) — berpendapat benda-benda memiliki realitas mandiri yang tidak pernah sepenuhnya terbuka pada relasi, persepsi, atau pengetahuan manusia. Menantang antroposentrisme filsafat modern. Karya utama: <em>Tool-Being</em> (2002), <em>Object-Oriented Ontology</em> (2018).</div></div> data-era="timur"><div class="tcard-initial">K</div><div class="tcard-era">551–479 SM · China</div><div class="tcard-name">Konfusius</div><div class="tcard-asal">Lu, Tiongkok</div><div class="tcard-badge">Etika · Filsafat Politik</div><div class="tcard-quote">"Apa yang tidak kamu inginkan terjadi pada dirimu, jangan lakukan pada orang lain."</div><div class="tcard-bio">Fondasi peradaban Tiongkok selama 2.500 tahun. <em>Analects</em> merumuskan etika hubungan sosial: ren (kemanusiaan), li (kesopanan), yi (kebenaran). Sistem ujian imperial berdasarkan ajarannya berlangsung hingga 1905.</div></div>
+    </div>
+  </div>
+  <div class="comment-section">
+    <div class="comment-title">Diskusi</div>
+    <div class="comment-subtitle">Siapa tokoh filsafat favoritmu?</div>
+    <div class="comment-divider"></div>
+    <div class="comment-form">
+      <div class="comment-inputs">
+        <input class="comment-input" id="cn6" type="text" placeholder="Nama Anda" maxlength="40"/>
+        <input class="comment-input" id="ce6" type="text" placeholder="Email (opsional)" maxlength="60"/>
+      </div>
+      <textarea class="comment-textarea" id="ct6" placeholder="Tulis komentar, tokoh favoritmu, atau pertanyaan…"></textarea>
+      <button class="comment-submit" onclick="addComment('p6','cn6','ct6','cl6')">Kirim Komentar →</button>
+    </div>
+    <div class="comment-list" id="cl6">
+      <div class="comment-empty">Jadilah yang pertama berbagi tokoh filsafat favoritmu!</div>
+    </div>
+  </div>
+  <div class="page-footer">Φ · Tokoh Filsafat Dunia · by Achmad Jawwad Jatmika · Al-Azhar University</div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.getElementById('home').style.display = 'none';
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+    setTimeout(triggerAnim, 120);
+  }
+
+  function showHome() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('home').style.display = 'flex';
+    window.scrollTo(0,0);
+  }
+
+  function triggerAnim() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+    }, { threshold: 0.06 });
+
+    document.querySelectorAll('.tl-item:not(.vis),.mcard:not(.vis),.fcard:not(.vis),.icard:not(.vis),.ccard:not(.vis),.tcard:not(.vis)').forEach((el,i) => {
+      el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      obs.observe(el);
+    });
+  }
+
+  /* ── COMMENT SYSTEM ── */
+  const comments = {};
+
+  function addComment(page, nameId, textId, listId) {
+    const name = document.getElementById(nameId).value.trim();
+    const text = document.getElementById(textId).value.trim();
+    if (!name || !text) { alert('Mohon isi nama dan komentar Anda.'); return; }
+
+    if (!comments[page]) comments[page] = [];
+    comments[page].push({ name, text, time: new Date() });
+
+    document.getElementById(nameId).value = '';
+    document.getElementById(textId).value = '';
+    renderComments(page, listId);
+  }
+
+  function renderComments(page, listId) {
+    const list = document.getElementById(listId);
+    const data = comments[page] || [];
+    if (!data.length) {
+      list.innerHTML = '<div class="comment-empty">Belum ada komentar.</div>';
+      return;
+    }
+    list.innerHTML = data.slice().reverse().map(c => {
+      const initials = c.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      const timeStr = c.time.toLocaleString('id-ID', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+      return `<div class="comment-item">
+        <div class="comment-item-header">
+          <div class="comment-avatar">${initials}</div>
+          <div>
+            <div class="comment-author">${c.name}</div>
+            <div class="comment-time">${timeStr}</div>
+          </div>
+        </div>
+        <div class="comment-text">${c.text.replace(/</g,'&lt;')}</div>
+      </div>`;
+    }).join('');
+  }
+
+  /* ── TOKOH FILTER ── */
+  function filterTokoh(era, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tcard').forEach(card => {
+      card.style.display = (era === 'semua' || card.dataset.era === era) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
