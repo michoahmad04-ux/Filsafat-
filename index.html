@@ -7,20 +7,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --green:  #1a6b40;
-      --green2: #2e9e65;
-      --green3: #1e8c52;
+      --green:  #0f7a52;
+      --green2: #2fae7e;
+      --green3: #14996a;
       --blue:   #1a4a8a;
       --blue2:  #2563b0;
       --blue3:  #2980d4;
-      --white:  #1a1f1c;
-      --off:    #2c3530;
-      --gold:   #a06c10;
-      --bg:     #f5f8f6;
-      --bg2:    #eaf2ed;
+      --white:  #211d14;
+      --off:    #3a3324;
+      --gold:   #b8862e;
+      --gold2:  #d9a94a;
+      --bg:     #fdfbf6;
+      --bg2:    #f7f1e2;
       --card:   #ffffff;
-      --text:   #1a1f1c;
-      --muted:  #4a5750;
+      --text:   #211d14;
+      --muted:  #6b6350;
     }
 
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -28,7 +29,10 @@
 
     body {
       font-family: 'Cormorant Garamond', serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 100% 60% at 50% 0%, rgba(184,134,46,0.05) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
       color: var(--text);
     }
 
@@ -43,8 +47,8 @@
 
     /* Header tipis di atas */
     .site-header {
-      background: rgba(255,255,255,0.97);
-      border-bottom: 1px solid rgba(30,140,82,0.2);
+      background: rgba(255,255,255,0.98);
+      border-bottom: 1px solid rgba(184,134,46,0.25);
       padding: 0.8rem 2rem;
       display: flex;
       align-items: center;
@@ -57,7 +61,7 @@
       font-family: 'Playfair Display', serif;
       font-size: 1.1rem;
       font-style: italic;
-      color: var(--green3);
+      color: var(--gold);
       letter-spacing: 0.05em;
     }
 
@@ -78,7 +82,7 @@
 
     /* Hero title area */
     .home-hero {
-      background: linear-gradient(180deg, #eaf2ed 0%, #f0f8f4 100%);
+      background: linear-gradient(180deg, #f7f1e2 0%, #fdfbf6 100%);
       text-align: center;
       padding: 2.5rem 2rem 2rem;
       position: relative;
@@ -89,7 +93,7 @@
       content:'';
       position:absolute;
       inset:0;
-      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(30,140,82,0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(184,134,46,0.10) 0%, transparent 70%);
       pointer-events:none;
     }
 
@@ -98,15 +102,15 @@
       font-size: clamp(2.5rem, 6vw, 4rem);
       font-style: italic;
       font-weight: 900;
-      color: var(--green3);
+      color: var(--gold);
       line-height: 1;
-      text-shadow: 0 0 40px rgba(30,140,82,0.25);
+      text-shadow: 0 0 40px rgba(184,134,46,0.25);
       animation: glowPulse 3s ease-in-out infinite;
     }
 
     @keyframes glowPulse {
-      0%,100% { text-shadow: 0 2px 20px rgba(30,140,82,0.2); }
-      50%      { text-shadow: 0 2px 40px rgba(30,140,82,0.45); }
+      0%,100% { text-shadow: 0 2px 20px rgba(184,134,46,0.2); }
+      50%      { text-shadow: 0 2px 40px rgba(184,134,46,0.45); }
     }
 
     .home-hero-title {
@@ -121,7 +125,7 @@
     .home-hero-line {
       width: 80px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--green3), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 1rem auto 0;
     }
 
@@ -157,51 +161,51 @@
       filter: grayscale(0%) brightness(0.65);
     }
 
-    /* Gambar filsuf menggunakan public domain Wikimedia */
+    /* Gambar filsuf menggunakan public domain Wikimedia — overlay emas filosofis */
     .p1 .panel-bg {
       background-image:
-        linear-gradient(180deg, rgba(13,43,74,0.6) 0%, rgba(13,43,74,0.85) 100%),
+        linear-gradient(180deg, rgba(74,52,13,0.55) 0%, rgba(58,40,10,0.86) 100%),
         url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Plato_Silanion_Musei_Capitolini_MC1377.jpg/440px-Plato_Silanion_Musei_Capitolini_MC1377.jpg');
       background-blend-mode: multiply;
     }
 
     .p2 .panel-bg {
       background-image:
-        linear-gradient(180deg, rgba(26,74,46,0.6) 0%, rgba(26,74,46,0.88) 100%),
+        linear-gradient(180deg, rgba(90,64,16,0.55) 0%, rgba(58,40,10,0.86) 100%),
         url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/440px-Aristotle_Altemps_Inv8575.jpg');
       background-blend-mode: multiply;
     }
 
     .p3 .panel-bg {
       background-image:
-        linear-gradient(180deg, rgba(13,43,74,0.55) 0%, rgba(26,74,46,0.85) 100%),
+        linear-gradient(180deg, rgba(106,74,18,0.55) 0%, rgba(58,40,10,0.86) 100%),
         url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Kant_gemaelde_3.jpg/440px-Kant_gemaelde_3.jpg');
       background-blend-mode: multiply;
     }
 
     .p4 .panel-bg {
       background-image:
-        linear-gradient(180deg, rgba(26,74,46,0.55) 0%, rgba(13,43,74,0.88) 100%),
+        linear-gradient(180deg, rgba(122,86,20,0.55) 0%, rgba(58,40,10,0.86) 100%),
         url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/AverroesAndPorphyry.jpg/440px-AverroesAndPorphyry.jpg');
       background-blend-mode: multiply;
     }
 
     .p5 .panel-bg {
       background-image:
-        linear-gradient(180deg, rgba(80,20,80,0.6) 0%, rgba(40,10,60,0.88) 100%),
+        linear-gradient(180deg, rgba(138,98,24,0.55) 0%, rgba(58,40,10,0.86) 100%),
         url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Socrates_Louvre.jpg/440px-Socrates_Louvre.jpg');
       background-blend-mode: multiply;
     }
 
     .p6 .panel-bg {
       background-image:
-        linear-gradient(180deg, rgba(100,50,0,0.6) 0%, rgba(50,20,0,0.88) 100%),
+        linear-gradient(180deg, rgba(154,110,26,0.55) 0%, rgba(58,40,10,0.86) 100%),
         url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Immanuel_Kant_%28painted_portrait%29.jpg/440px-Immanuel_Kant_%28painted_portrait%29.jpg');
       background-blend-mode: multiply;
     }
 
-    .p5 .panel-num { color: #c084fc; }
-    .p6 .panel-num { color: #fb923c; }
+    .p5 .panel-num { color: var(--gold2); }
+    .p6 .panel-num { color: var(--gold2); }
 
     /* Gradient overlay bawah */
     .panel::after {
@@ -209,13 +213,13 @@
       position:absolute;
       bottom:0; left:0; right:0;
       height: 65%;
-      background: linear-gradient(0deg, rgba(10,30,18,0.92) 0%, transparent 100%);
+      background: linear-gradient(0deg, rgba(42,30,8,0.94) 0%, transparent 100%);
       pointer-events:none;
     }
 
     /* Garis pemisah panel */
     .panel + .panel {
-      border-left: 1px solid rgba(30,140,82,0.2);
+      border-left: 1px solid rgba(184,134,46,0.25);
     }
 
     /* Konten panel */
@@ -237,17 +241,27 @@
       opacity: 0.6;
     }
 
-    .p1 .panel-num, .p3 .panel-num { color: var(--blue3); }
-    .p2 .panel-num, .p4 .panel-num { color: var(--green3); }
+    .p1 .panel-num, .p3 .panel-num { color: var(--gold2); }
+    .p2 .panel-num, .p4 .panel-num { color: var(--gold2); }
 
     .panel-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.5rem;
       display: block;
+      margin-bottom: 0.5rem;
       transition: transform 0.3s;
     }
 
-    .panel:hover .panel-icon { transform: scale(1.2); }
+    .panel-icon svg {
+      width: 34px;
+      height: 34px;
+      stroke: var(--gold2);
+      fill: none;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 6px rgba(217,169,74,0.35));
+    }
+
+    .panel:hover .panel-icon { transform: scale(1.15) rotate(-2deg); }
 
     .panel-title {
       font-family: 'Playfair Display', serif;
@@ -277,8 +291,8 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       padding: 0.4rem 0.9rem;
-      border: 1px solid rgba(76,175,128,0.5);
-      color: var(--green3);
+      border: 1px solid rgba(217,169,74,0.55);
+      color: var(--gold2);
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.3s, transform 0.3s, background 0.2s;
@@ -289,7 +303,7 @@
       transform: none;
     }
 
-    .panel-cta:hover { background: rgba(76,175,128,0.15); }
+    .panel-cta:hover { background: rgba(217,169,74,0.18); }
 
     /* Top badge (nomor besar semi-transparan) */
     .panel-big-num {
@@ -300,15 +314,15 @@
       font-size: clamp(3rem, 6vw, 5rem);
       font-weight: 900;
       font-style: italic;
-      color: #fff;
-      opacity: 0.06;
+      color: var(--gold2);
+      opacity: 0.14;
       line-height: 1;
       z-index: 2;
       user-select: none;
       transition: opacity 0.4s;
     }
 
-    .panel:hover .panel-big-num { opacity: 0.12; }
+    .panel:hover .panel-big-num { opacity: 0.24; }
 
     /* Footer home */
     .home-footer {
@@ -363,8 +377,8 @@
       top: 1rem; left: 1.2rem;
       z-index: 200;
       background: rgba(255,255,255,0.95);
-      border: 1px solid rgba(30,140,82,0.35);
-      color: var(--green3);
+      border: 1px solid rgba(184,134,46,0.4);
+      color: var(--gold);
       font-family: 'Space Mono', monospace;
       font-size: 0.58rem;
       letter-spacing: 0.18em;
@@ -376,7 +390,33 @@
       box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
 
-    .back-btn:hover { background: rgba(30,140,82,0.08); border-color: var(--green3); }
+    .back-btn:hover { background: rgba(184,134,46,0.1); border-color: var(--gold); }
+
+    /* Tombol kembali kedua, mengambang di bawah, mudah dijangkau ibu jari di HP */
+    .back-btn-mobile {
+      display: none;
+    }
+
+    @media(max-width:700px) {
+      .back-btn-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        bottom: 1.1rem; right: 1.1rem;
+        z-index: 200;
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #fff;
+        font-size: 1.1rem;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(184,134,46,0.4);
+        transition: transform 0.2s;
+      }
+      .back-btn-mobile:active { transform: scale(0.92); }
+    }
 
     /* Page hero */
     .page-hero {
@@ -390,14 +430,14 @@
       content:'';
       position:absolute;
       inset:0;
-      background: linear-gradient(180deg, #ddeeff 0%, #f0f6ff 100%);
+      background: linear-gradient(180deg, #f3ecd9 0%, #fdfbf6 100%);
     }
 
     .ph-green::before {
       content:'';
       position:absolute;
       inset:0;
-      background: linear-gradient(180deg, #d4ede0 0%, #eaf4ec 100%);
+      background: linear-gradient(180deg, #f7f0e0 0%, #fdfbf6 100%);
     }
 
     .page-label {
@@ -409,8 +449,8 @@
       position: relative; z-index:1;
     }
 
-    .ph-blue .page-label { color: var(--blue3); }
-    .ph-green .page-label { color: var(--green3); }
+    .ph-blue .page-label { color: var(--gold); }
+    .ph-green .page-label { color: var(--gold); }
 
     .page-title {
       font-family: 'Playfair Display', serif;
@@ -428,8 +468,8 @@
       position: relative; z-index:1;
     }
 
-    .ph-blue .page-divider { background: linear-gradient(90deg, transparent, var(--blue3), transparent); }
-    .ph-green .page-divider { background: linear-gradient(90deg, transparent, var(--green3), transparent); }
+    .ph-blue .page-divider { background: linear-gradient(90deg, transparent, var(--gold2), transparent); }
+    .ph-green .page-divider { background: linear-gradient(90deg, transparent, var(--gold2), transparent); }
 
     .page-subtitle {
       font-size: 1rem;
@@ -647,8 +687,8 @@
     .icard-pengaruh { margin-top:0.7rem; font-size:0.8rem; color:var(--green2); font-style:italic; }
 
     .pengaruh-section {
-      background:#f0f6ff;
-      border:1px solid rgba(41,128,212,0.2);
+      background:#fdf8ec;
+      border:1px solid rgba(184,134,46,0.25);
       padding:2rem;
       margin-top:1.5rem;
     }
@@ -657,7 +697,7 @@
       font-family:'Playfair Display', serif;
       font-size:1.4rem;
       font-weight:700;
-      color:var(--blue2);
+      color:var(--gold);
       margin-bottom:1.2rem;
     }
 
@@ -666,7 +706,7 @@
     .pengaruh-list li {
       padding:0.9rem 1rem;
       background:#ffffff;
-      border-left:3px solid var(--blue3);
+      border-left:3px solid var(--gold2);
       font-size:0.88rem;
       color:#4a5750;
       line-height:1.55;
@@ -675,7 +715,7 @@
 
     .pengaruh-list li strong {
       display:block;
-      color:var(--blue2);
+      color:var(--gold);
       font-family:'Playfair Display', serif;
       font-size:0.95rem;
       margin-bottom:0.25rem;
@@ -784,6 +824,62 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
       gap: 1.5rem;
+    }
+
+    /* ── SEARCH BOX (Filsuf & Mazhab) ── */
+    .search-box-wrap {
+      position: relative;
+      max-width: 420px;
+      margin: 0 0 2.2rem;
+    }
+
+    .search-box {
+      width: 100%;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      padding: 0.7rem 1rem 0.7rem 2.4rem;
+      background: #ffffff;
+      border: 1px solid rgba(184,134,46,0.3);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+      box-shadow: 0 2px 12px rgba(184,134,46,0.15);
+    }
+
+    .search-box-wrap::before {
+      content: '';
+      position: absolute;
+      left: 0.85rem; top: 50%;
+      transform: translateY(-50%);
+      width: 15px; height: 15px;
+      border: 1.4px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .search-box-wrap::after {
+      content: '';
+      position: absolute;
+      left: 1.62rem; top: 63%;
+      width: 6px; height: 1.4px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .search-empty {
+      text-align:center; padding:2.5rem 1rem;
+      font-style:italic; color:rgba(26,31,28,0.4);
+      font-size:0.95rem;
+      border:1px dashed rgba(184,134,46,0.3);
+      background: #fdf8ec;
+      grid-column: 1 / -1;
     }
 
     .tcard {
@@ -916,10 +1012,10 @@
       background: #f8fdf9;
     }
 
-    /* ── IG FOLLOW BUTTON ── */
+    /* ── SOCIAL FOLLOW BAR ── */
     .ig-follow-bar {
-      background: linear-gradient(135deg, rgba(131,58,180,0.15) 0%, rgba(253,29,29,0.1) 50%, rgba(252,176,69,0.12) 100%);
-      border: 1px solid rgba(192,132,252,0.3);
+      background: linear-gradient(135deg, rgba(184,134,46,0.10) 0%, rgba(217,169,74,0.08) 50%, rgba(184,134,46,0.10) 100%);
+      border: 1px solid rgba(184,134,46,0.25);
       padding: 1.5rem 2rem;
       display: flex; align-items:center; justify-content:space-between;
       gap: 1.2rem; flex-wrap:wrap;
@@ -929,11 +1025,14 @@
     .ig-follow-left { display:flex; align-items:center; gap:0.9rem; }
 
     .ig-avatar {
-      width:44px; height:44px; border-radius:50%;
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      width:46px; height:46px; border-radius:14px;
+      background: linear-gradient(135deg, #f9ce34 0%, #ee2a7b 50%, #6228d7 100%);
       display:flex; align-items:center; justify-content:center;
-      font-size:1.3rem; flex-shrink:0;
+      flex-shrink:0;
+      box-shadow: 0 2px 10px rgba(238,42,123,0.25);
     }
+
+    .ig-avatar svg { width:24px; height:24px; }
 
     .ig-info-name {
       font-family:'Playfair Display',serif; font-size:1rem;
@@ -945,19 +1044,32 @@
       letter-spacing:0.12em; color:rgba(26,31,28,0.5);
     }
 
+    .social-btn-group { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; }
+
     .ig-follow-btn {
-      display:inline-flex; align-items:center; gap:0.5rem;
+      display:inline-flex; align-items:center; gap:0.55rem;
       font-family:'Space Mono',monospace; font-size:0.58rem;
       letter-spacing:0.15em; text-transform:uppercase;
-      padding:0.6rem 1.4rem;
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      padding:0.6rem 1.3rem;
       color:#fff; text-decoration:none; border:none;
       cursor:pointer;
-      transition: opacity 0.2s, transform 0.2s;
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
       font-weight:700;
     }
 
-    .ig-follow-btn:hover { opacity:0.85; transform:scale(1.03); }
+    .ig-follow-btn svg { width:15px; height:15px; flex-shrink:0; }
+
+    .ig-follow-btn.btn-instagram {
+      background: linear-gradient(135deg, #f9ce34 0%, #ee2a7b 50%, #6228d7 100%);
+      box-shadow: 0 2px 10px rgba(238,42,123,0.2);
+    }
+
+    .ig-follow-btn.btn-threads {
+      background: #000000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .ig-follow-btn:hover { opacity:0.88; transform:scale(1.03); }
 
     /* Responsive */
     @media(max-width:700px) {
@@ -969,6 +1081,14 @@
       .comment-inputs { flex-direction:column; }
       .ig-follow-bar { flex-direction:column; text-align:center; }
       .ig-follow-left { flex-direction:column; }
+
+      /* Perbesar sedikit ukuran teks body agar lebih nyaman dibaca di layar kecil */
+      .tl-body, .mcard-desc, .fcard-bio, .icard-desc, .ccard-desc, .tcard-bio, .comment-text {
+        font-size: 1.02rem;
+        line-height: 1.7;
+      }
+      .fcard-quote, .tcard-quote { font-size: 1.05rem; }
+      .page-subtitle { font-size: 1.05rem; }
     }
   </style>
 </head>
@@ -983,7 +1103,7 @@
     <div class="site-logo">Φ Filsafat Ensiklopedia</div>
     <div class="site-by">
       <span>Achmad Jawwad Jatmika</span>
-      Mahasiswa Ushuluddin · Al-Azhar University
+      Student at Al-Azhar University
     </div>
   </header>
 
@@ -1002,7 +1122,7 @@
       <div class="panel-big-num">I</div>
       <div class="panel-content">
         <div class="panel-num">Jendela 01</div>
-        <span class="panel-icon">📜</span>
+        <span class="panel-icon"><svg viewBox="0 0 48 48"><path d="M10 10c0-3 2-5 5-5h4v34h-4c-3 0-5-2-5-5V10z"/><path d="M38 38c0 3-2 5-5 5h-4V9h4c3 0 5 2 5 5v24z"/><path d="M19 9h10M19 39h10M23 14v20"/></svg></span>
         <div class="panel-title">Sejarah Filsafat</div>
         <div class="panel-sub">Dari Yunani Kuno hingga Era Kontemporer — 2.600 tahun perjalanan akal budi manusia.</div>
         <span class="panel-cta">Masuk →</span>
@@ -1015,7 +1135,7 @@
       <div class="panel-big-num">II</div>
       <div class="panel-content">
         <div class="panel-num">Jendela 02</div>
-        <span class="panel-icon">🏛️</span>
+        <span class="panel-icon"><svg viewBox="0 0 48 48"><path d="M6 14L24 5l18 9"/><path d="M8 14h32"/><path d="M10 18v20M17 18v20M24 18v20M31 18v20M38 18v20"/><path d="M6 40h36"/><path d="M6 44h36"/></svg></span>
         <div class="panel-title">Mazhab-Mazhab</div>
         <div class="panel-sub">Idealisme, Empirisme, Eksistensialisme, Stoikisme — aliran pemikiran besar dunia.</div>
         <span class="panel-cta">Masuk →</span>
@@ -1028,7 +1148,7 @@
       <div class="panel-big-num">III</div>
       <div class="panel-content">
         <div class="panel-num">Jendela 03</div>
-        <span class="panel-icon">🖼️</span>
+        <span class="panel-icon"><svg viewBox="0 0 48 48"><path d="M18 22c0-6 3-11 8-11s8 5 8 8c0 3-1 4-1 6 0 2 2 3 2 3"/><path d="M17 25c-3 1-5 4-5 8v9h24v-9c0-5-3-8-6-9"/><path d="M20 21c0 3 2 6 5 6s5-3 5-6"/><path d="M14 44h20"/></svg></span>
         <div class="panel-title">Filsuf & Kata-Katanya</div>
         <div class="panel-sub">Sokrates, Kant, Nietzsche, Sartre — potret dan kutipan abadi para pemikir terbesar.</div>
         <span class="panel-cta">Masuk →</span>
@@ -1041,7 +1161,7 @@
       <div class="panel-big-num">IV</div>
       <div class="panel-content">
         <div class="panel-num">Jendela 04</div>
-        <span class="panel-icon">🕌</span>
+        <span class="panel-icon"><svg viewBox="0 0 48 48"><path d="M24 6l2 4h-4l2-4z"/><path d="M24 10v6"/><path d="M14 44V26c0-6 4-10 10-10s10 4 10 10v18"/><path d="M14 44h20"/><path d="M8 44V20c0-2 1-3 2-3s2 1 2 3v24M40 44V20c0-2-1-3-2-3s-2 1-2 3v24"/><path d="M20 44v-8c0-2 2-4 4-4s4 2 4 4v8"/></svg></span>
         <div class="panel-title">Filsafat Islam</div>
         <div class="panel-sub">Ibn Sina, Al-Farabi, Ibn Rushd — pemikiran Islam dan pengaruhnya ke peradaban dunia.</div>
         <span class="panel-cta">Masuk →</span>
@@ -1053,11 +1173,11 @@
       <div class="panel-bg"></div>
       <div class="panel-big-num">V</div>
       <div class="panel-content">
-        <div class="panel-num" style="color:#c084fc;">Jendela 05</div>
-        <span class="panel-icon">🌿</span>
+        <div class="panel-num">Jendela 05</div>
+        <span class="panel-icon"><svg viewBox="0 0 48 48"><path d="M24 44V24"/><path d="M24 24c0-6-6-8-6-14M24 24c0-6 6-8 6-14M24 30c0-5-5-7-9-6M24 30c0-5 5-7 9-6M24 18c-4-1-7-4-7-9M24 18c4-1 7-4 7-9"/><circle cx="18" cy="10" r="1.4"/><circle cx="30" cy="10" r="1.4"/><circle cx="15" cy="24" r="1.4"/><circle cx="33" cy="24" r="1.4"/></svg></span>
         <div class="panel-title">Cabang Filsafat</div>
         <div class="panel-sub">Metafisika, Epistemologi, Etika, Logika — peta besar wilayah pemikiran filosofis.</div>
-        <span class="panel-cta" style="border-color:rgba(192,132,252,0.5);color:#c084fc;">Masuk →</span>
+        <span class="panel-cta">Masuk →</span>
       </div>
     </div>
 
@@ -1066,11 +1186,11 @@
       <div class="panel-bg"></div>
       <div class="panel-big-num">VI</div>
       <div class="panel-content">
-        <div class="panel-num" style="color:#fb923c;">Jendela 06</div>
-        <span class="panel-icon">👤</span>
+        <div class="panel-num">Jendela 06</div>
+        <span class="panel-icon"><svg viewBox="0 0 48 48"><path d="M16 20c0-6 4-11 9-11 4 0 7 3 8 6 1 2 1 3 3 4-1 1-3 1-4 1 1 4-1 7-3 8v4c3 1 8 3 8 8v4H14v-4c0-5 5-7 8-8v-4c-3-1-6-4-6-8z"/></svg></span>
         <div class="panel-title">Tokoh Filsafat Dunia</div>
         <div class="panel-sub">Profil lengkap pemikir-pemikir terbesar dari berbagai era dan penjuru dunia.</div>
-        <span class="panel-cta" style="border-color:rgba(251,146,60,0.5);color:#fb923c;">Masuk →</span>
+        <span class="panel-cta">Masuk →</span>
       </div>
     </div>
 
@@ -1079,23 +1199,34 @@
   <footer class="home-footer">
     <div class="by-credit">
       by <strong>Achmad Jawwad Jatmika</strong>
-      <span style="font-size:0.8rem; color:rgba(26,31,28,0.45); font-family:'Cormorant Garamond',serif; font-style:italic; margin-left:0.5rem;">— Mahasiswa Ushuluddin</span>
+      <span style="font-size:0.8rem; color:rgba(26,31,28,0.45); font-family:'Cormorant Garamond',serif; font-style:italic; margin-left:0.5rem;">— Student at Al-Azhar University</span>
     </div>
-    <div class="by-univ">Al-Azhar University · Cairo</div>
+    <div class="by-univ">Cairo, Egypt</div>
   </footer>
 
-  <!-- IG Follow Bar -->
+  <!-- Social Follow Bar -->
   <div class="ig-follow-bar">
     <div class="ig-follow-left">
-      <div class="ig-avatar">📸</div>
+      <div class="ig-avatar">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="#fff"/>
+        </svg>
+      </div>
       <div>
         <div class="ig-info-name">Achmad Jawwad Jatmika</div>
-        <div class="ig-info-handle">@michoahmad1722 · Instagram</div>
+        <div class="ig-info-handle">@michoahmad1722</div>
       </div>
     </div>
-    <a class="ig-follow-btn" href="https://www.instagram.com/michoahmad1722?igsh=Y2t1MHE3eDJqbGd0" target="_blank" rel="noopener">
-      ❤️ Follow di Instagram
-    </a>
+    <div class="social-btn-group">
+      <a class="ig-follow-btn btn-instagram" href="https://www.instagram.com/michoahmad1722?igsh=Y2t1MHE3eDJqbGd0" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="#fff"/></svg>
+        Follow di Instagram
+      </a>
+      <a class="ig-follow-btn btn-threads" href="https://www.threads.com/@michoahmad1722" target="_blank" rel="noopener">
+        <svg viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8353 120.682 29.6413 96C29.8353 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.9 48.4074 169.6 37.7414 162.29 28.7513C147.457 10.4485 125.822 1.05537 97.0132 1H97.0132H97.0132H96.9979H96.9979C68.2549 1.05537 46.8722 10.4867 32.3752 28.9541C19.7213 45.0916 13.1919 67.7734 13.0011 96.0091L13.001 96L13.0011 96.0091C13.1919 124.235 19.7213 146.917 32.3752 163.055C46.8722 181.522 68.2549 190.953 96.9979 191.008H97.0132H97.0132C121.856 190.822 138.913 184.611 152.973 170.663C171.353 152.435 170.798 129.719 164.792 116.148C160.463 106.365 152.243 98.4085 141.537 88.9883ZM98.4258 129.505C88.0369 130.097 77.2417 125.409 76.7075 115.492C76.3125 108.153 81.9166 99.9455 99.0369 98.9366C100.98 98.822 102.882 98.766 104.741 98.766C111.045 98.766 116.926 99.4108 122.269 100.646C120.281 125.396 108.539 128.949 98.4258 129.505Z" fill="#fff"/></svg>
+        Ikuti aku di Threads
+      </a>
+    </div>
   </div>
 
 </div><!-- /home -->
@@ -1106,6 +1237,7 @@
 ══════════════════════════════════════ -->
 <div id="p1" class="page">
   <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <button class="back-btn-mobile" onclick="showHome()" aria-label="Kembali ke beranda">←</button>
   <div class="page-hero ph-blue">
     <div class="page-label">Jendela Pertama</div>
     <h1 class="page-title">Sejarah <span style="color:var(--blue3)">Filsafat</span></h1>
@@ -1128,6 +1260,7 @@
   <div class="comment-section">
     <div class="comment-title">Diskusi</div>
     <div class="comment-subtitle">Tulis pemikiran Anda tentang sejarah filsafat</div>
+    <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.04em;color:rgba(184,134,46,0.75);margin-bottom:1.2rem;">✉ Komentar akan otomatis membuka draf email ke pemilik situs.</div>
     <div class="comment-divider"></div>
     <div class="comment-form">
       <div class="comment-inputs">
@@ -1148,6 +1281,7 @@
 ══════════════════════════════════════ -->
 <div id="p2" class="page">
   <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <button class="back-btn-mobile" onclick="showHome()" aria-label="Kembali ke beranda">←</button>
   <div class="page-hero ph-green">
     <div class="page-label">Jendela Kedua</div>
     <h1 class="page-title">Mazhab-Mazhab <span style="color:var(--green3)">Filsafat</span></h1>
@@ -1155,7 +1289,10 @@
     <p class="page-subtitle">Aliran-aliran pemikiran besar yang menjawab pertanyaan terdalam tentang realitas, pengetahuan, dan cara hidup.</p>
   </div>
   <div class="page-body">
-    <div class="mazhab-grid">
+    <div class="search-box-wrap">
+      <input type="text" class="search-box" id="search-mazhab" placeholder="Cari mazhab atau tokoh…" oninput="filterCards('search-mazhab', '.mcard', '.mazhab-grid')"/>
+    </div>
+    <div class="mazhab-grid" id="mazhab-grid">
       <div class="mcard"><span class="mcard-icon">💎</span><div class="mcard-name">Idealisme</div><div class="mcard-origin">Yunani → Jerman</div><div class="mcard-desc">Realitas pada dasarnya bersifat mental. Dunia fisik bergantung pada pikiran atau roh. Idealisme Jerman (Hegel) menjadikan Roh Mutlak sebagai dasar segala sesuatu yang berkembang melalui dialektika tesis-antitesis-sintesis.</div><div class="mcard-tokoh">Plato · Kant · Fichte · Hegel · Berkeley</div></div>
       <div class="mcard" style="border-top-color:var(--blue3);"><span class="mcard-icon">⚙️</span><div class="mcard-name">Materialisme</div><div class="mcard-origin">Yunani → Marxisme</div><div class="mcard-desc">Hanya materi yang ada. Kesadaran adalah produk proses fisik otak. Materialisme historis Marx: kondisi ekonomi menentukan hukum, agama, dan budaya. Perubahan sosial terjadi lewat konflik kelas.</div><div class="mcard-tokoh">Democritus · Epicurus · Marx · Engels</div></div>
       <div class="mcard"><span class="mcard-icon">🔬</span><div class="mcard-name">Empirisme</div><div class="mcard-origin">Inggris, abad 17–18</div><div class="mcard-desc">Pengetahuan semata-mata berasal dari pengalaman indrawi. Pikiran awalnya <em>tabula rasa</em>. Hume: sebab-akibat hanya kebiasaan mental. Dasar bagi perkembangan metode ilmiah modern.</div><div class="mcard-tokoh">Bacon · Locke · Hume · Berkeley</div></div>
@@ -1173,6 +1310,7 @@
   <div class="comment-section">
     <div class="comment-title">Diskusi</div>
     <div class="comment-subtitle">Aliran mana yang paling kamu minati?</div>
+    <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.04em;color:rgba(184,134,46,0.75);margin-bottom:1.2rem;">✉ Komentar akan otomatis membuka draf email ke pemilik situs.</div>
     <div class="comment-divider"></div>
     <div class="comment-form">
       <div class="comment-inputs">
@@ -1193,6 +1331,7 @@
 ══════════════════════════════════════ -->
 <div id="p3" class="page">
   <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <button class="back-btn-mobile" onclick="showHome()" aria-label="Kembali ke beranda">←</button>
   <div class="page-hero ph-blue">
     <div class="page-label">Jendela Ketiga</div>
     <h1 class="page-title">Para Filsuf & <span style="color:var(--blue3)">Kata-Katanya</span></h1>
@@ -1200,7 +1339,10 @@
     <p class="page-subtitle">Kutipan-kutipan abadi dari pikiran terbesar yang pernah hidup di muka bumi.</p>
   </div>
   <div class="page-body">
-    <div class="filsuf-grid">
+    <div class="search-box-wrap">
+      <input type="text" class="search-box" id="search-filsuf" placeholder="Cari filsuf atau kata kunci…" oninput="filterCards('search-filsuf', '.fcard', '.filsuf-grid')"/>
+    </div>
+    <div class="filsuf-grid" id="filsuf-grid">
       <div class="fcard"><div class="fcard-initial">S</div><div class="fcard-period">470–399 SM · Yunani</div><div class="fcard-name">Sokrates</div><div class="fcard-origin">Athena, Yunani Kuno</div><div class="fcard-quote">"Kehidupan yang tidak direnungkan tidak layak untuk dijalani."</div><div class="fcard-bio">Tidak meninggalkan tulisan. Melalui dialog Plato, mengajarkan bahwa kebijaksanaan sejati dimulai dari kesadaran akan ketidaktahuan diri sendiri. Dihukum mati karena dianggap merusak moral pemuda.</div></div>
       <div class="fcard"><div class="fcard-initial">P</div><div class="fcard-period">428–348 SM · Yunani</div><div class="fcard-name">Plato</div><div class="fcard-origin">Athena, Yunani Kuno</div><div class="fcard-quote">"Di dunia pengetahuan, yang terakhir dilihat adalah ide Kebaikan — dan hanya dengan susah payah."</div><div class="fcard-bio">Murid Sokrates, guru Aristoteles. Mendirikan Akademi Athena. Teori Bentuk: di balik dunia material yang fana terdapat dunia ide yang abadi dan sempurna.</div></div>
       <div class="fcard"><div class="fcard-initial">A</div><div class="fcard-period">384–322 SM · Makedonia</div><div class="fcard-name">Aristoteles</div><div class="fcard-origin">Stagira, Makedonia</div><div class="fcard-quote">"Kita adalah apa yang berulang kali kita lakukan. Keunggulan adalah kebiasaan, bukan tindakan sesaat."</div><div class="fcard-bio">Guru Aleksander Agung. Membangun sistem filsafat paling komprehensif dalam sejarah. Pendiri logika formal dan biologi sebagai ilmu sistematik.</div></div>
@@ -1218,6 +1360,7 @@
   <div class="comment-section">
     <div class="comment-title">Diskusi</div>
     <div class="comment-subtitle">Siapa filsuf favoritmu?</div>
+    <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.04em;color:rgba(184,134,46,0.75);margin-bottom:1.2rem;">✉ Komentar akan otomatis membuka draf email ke pemilik situs.</div>
     <div class="comment-divider"></div>
     <div class="comment-form">
       <div class="comment-inputs">
@@ -1238,6 +1381,7 @@
 ══════════════════════════════════════ -->
 <div id="p4" class="page">
   <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <button class="back-btn-mobile" onclick="showHome()" aria-label="Kembali ke beranda">←</button>
   <div class="page-hero ph-green">
     <div class="page-label">Jendela Keempat</div>
     <h1 class="page-title">Filsafat <span style="color:var(--green3)">Islam</span></h1>
@@ -1276,6 +1420,7 @@
   <div class="comment-section">
     <div class="comment-title">Diskusi</div>
     <div class="comment-subtitle">Bagikan pandangan Anda tentang filsafat Islam</div>
+    <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.04em;color:rgba(184,134,46,0.75);margin-bottom:1.2rem;">✉ Komentar akan otomatis membuka draf email ke pemilik situs.</div>
     <div class="comment-divider"></div>
     <div class="comment-form">
       <div class="comment-inputs">
@@ -1295,6 +1440,7 @@
 ══════════════════════════════════════ -->
 <div id="p5" class="page">
   <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <button class="back-btn-mobile" onclick="showHome()" aria-label="Kembali ke beranda">←</button>
   <div class="page-hero ph-purple">
     <div class="page-label">Jendela Kelima</div>
     <h1 class="page-title">Cabang-Cabang <span style="color:#9333ea">Filsafat</span></h1>
@@ -1324,6 +1470,7 @@
   <div class="comment-section">
     <div class="comment-title">Diskusi</div>
     <div class="comment-subtitle">Tinggalkan pemikiran Anda</div>
+    <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.04em;color:rgba(184,134,46,0.75);margin-bottom:1.2rem;">✉ Komentar akan otomatis membuka draf email ke pemilik situs.</div>
     <div class="comment-divider"></div>
     <div class="comment-form">
       <div class="comment-inputs">
@@ -1346,6 +1493,7 @@
 ══════════════════════════════════════ -->
 <div id="p6" class="page">
   <button class="back-btn" onclick="showHome()">← Kembali</button>
+  <button class="back-btn-mobile" onclick="showHome()" aria-label="Kembali ke beranda">←</button>
   <div class="page-hero ph-orange">
     <div class="page-label">Jendela Keenam</div>
     <h1 class="page-title">Tokoh Filsafat <span style="color:#ea6c00">Dunia</span></h1>
@@ -1372,13 +1520,15 @@
       <div class="tcard" data-era="modern"><div class="tcard-initial">S</div><div class="tcard-era">1905–1980 · Prancis</div><div class="tcard-name">Jean-Paul Sartre</div><div class="tcard-asal">Paris, Prancis</div><div class="tcard-badge">Eksistensialisme</div><div class="tcard-quote">"Eksistensi mendahului esensi."</div><div class="tcard-bio">Raja Eksistensialisme. Manusia dikutuk untuk bebas — tidak ada esensi yang ditetapkan sebelum pilihan. Menolak Nobel Sastra 1964 karena tidak mau terikat institusi. Bersama Beauvoir mendominasi intelektual Paris pasca-PD II.</div></div>
       <div class="tcard" data-era="modern"><div class="tcard-initial">H</div><div class="tcard-era">1889–1976 · Jerman</div><div class="tcard-name">Martin Heidegger</div><div class="tcard-asal">Meßkirch, Jerman</div><div class="tcard-badge">Fenomenologi · Eksistensialisme</div><div class="tcard-quote">"Bahasa adalah rumah Keberadaan."</div><div class="tcard-bio">Merevolusi cara kita bertanya tentang "Keberadaan" (<em>Sein</em>). <em>Being and Time</em> (1927): manusia sebagai <em>Dasein</em> — ada-di-dunia yang selalu sudah terlempar ke konteksnya. Pengaruh besarnya tersebut oleh kontroversi keterlibatannya dengan Nazisme.</div></div>
       <div class="tcard" data-era="modern"><div class="tcard-initial">M</div><div class="tcard-era">1926–1984 · Prancis</div><div class="tcard-name">Michel Foucault</div><div class="tcard-asal">Poitiers, Prancis</div><div class="tcard-badge">Filsafat Politik · Sejarah</div><div class="tcard-quote">"Pengetahuan adalah kekuasaan."</div><div class="tcard-bio">Arkeolog pengetahuan dan genealogis kekuasaan. Menganalisis bagaimana institusi (penjara, rumah sakit jiwa, sekolah) menciptakan dan mendisiplinkan subjek. <em>Discipline and Punish</em>, <em>The Order of Things</em> — karya yang mengubah ilmu sosial global.</div></div>
-      <div class="tcard"<div class="tcard" data-era="kontemporer"><div class="tcard-initial">D</div><div class="tcard-era">Lahir 1966 · Australia</div><div class="tcard-name">David Chalmers</div><div class="tcard-asal">Sydney, Australia</div><div class="tcard-badge">Filsafat Pikiran · Kesadaran</div><div class="tcard-quote">"Mengapa ada pengalaman subjektif sama sekali? Itulah masalah yang sulit."</div><div class="tcard-bio">Pencetus "The Hard Problem of Consciousness" — membedakan masalah mudah (menjelaskan fungsi kognitif) dari masalah sulit (mengapa ada pengalaman fenomenal/qualia). Karya utama: <em>The Conscious Mind</em> (1996). Salah satu filsuf pikiran paling berpengaruh abad ke-21.</div></div>
-<div class="tcard" data-era="kontemporer"><div class="tcard-initial">G</div><div class="tcard-era">Lahir 1968 · Amerika</div><div class="tcard-name">Graham Harman</div><div class="tcard-asal">Iowa, Amerika Serikat</div><div class="tcard-badge">Metafisika · Ontologi</div><div class="tcard-quote">"Objek-objek selalu menarik diri dari setiap relasi — mereka tidak pernah sepenuhnya hadir."</div><div class="tcard-bio">Pendiri Ontologi Berorientasi Objek (OOO) — berpendapat benda-benda memiliki realitas mandiri yang tidak pernah sepenuhnya terbuka pada relasi, persepsi, atau pengetahuan manusia. Menantang antroposentrisme filsafat modern. Karya utama: <em>Tool-Being</em> (2002), <em>Object-Oriented Ontology</em> (2018).</div></div> data-era="timur"><div class="tcard-initial">K</div><div class="tcard-era">551–479 SM · China</div><div class="tcard-name">Konfusius</div><div class="tcard-asal">Lu, Tiongkok</div><div class="tcard-badge">Etika · Filsafat Politik</div><div class="tcard-quote">"Apa yang tidak kamu inginkan terjadi pada dirimu, jangan lakukan pada orang lain."</div><div class="tcard-bio">Fondasi peradaban Tiongkok selama 2.500 tahun. <em>Analects</em> merumuskan etika hubungan sosial: ren (kemanusiaan), li (kesopanan), yi (kebenaran). Sistem ujian imperial berdasarkan ajarannya berlangsung hingga 1905.</div></div>
+      <div class="tcard" data-era="kontemporer"><div class="tcard-initial">D</div><div class="tcard-era">Lahir 1966 · Australia</div><div class="tcard-name">David Chalmers</div><div class="tcard-asal">Sydney, Australia</div><div class="tcard-badge">Filsafat Pikiran · Kesadaran</div><div class="tcard-quote">"Mengapa ada pengalaman subjektif sama sekali? Itulah masalah yang sulit."</div><div class="tcard-bio">Pencetus "The Hard Problem of Consciousness" — membedakan masalah mudah (menjelaskan fungsi kognitif) dari masalah sulit (mengapa ada pengalaman fenomenal/qualia). Karya utama: <em>The Conscious Mind</em> (1996). Salah satu filsuf pikiran paling berpengaruh abad ke-21.</div></div>
+      <div class="tcard" data-era="kontemporer"><div class="tcard-initial">G</div><div class="tcard-era">Lahir 1968 · Amerika</div><div class="tcard-name">Graham Harman</div><div class="tcard-asal">Iowa, Amerika Serikat</div><div class="tcard-badge">Metafisika · Ontologi</div><div class="tcard-quote">"Objek-objek selalu menarik diri dari setiap relasi — mereka tidak pernah sepenuhnya hadir."</div><div class="tcard-bio">Pendiri Ontologi Berorientasi Objek (OOO) — berpendapat benda-benda memiliki realitas mandiri yang tidak pernah sepenuhnya terbuka pada relasi, persepsi, atau pengetahuan manusia. Menantang antroposentrisme filsafat modern. Karya utama: <em>Tool-Being</em> (2002), <em>Object-Oriented Ontology</em> (2018).</div></div>
+      <div class="tcard" data-era="timur"><div class="tcard-initial">K</div><div class="tcard-era">551–479 SM · China</div><div class="tcard-name">Konfusius</div><div class="tcard-asal">Lu, Tiongkok</div><div class="tcard-badge">Etika · Filsafat Politik</div><div class="tcard-quote">"Apa yang tidak kamu inginkan terjadi pada dirimu, jangan lakukan pada orang lain."</div><div class="tcard-bio">Fondasi peradaban Tiongkok selama 2.500 tahun. <em>Analects</em> merumuskan etika hubungan sosial: ren (kemanusiaan), li (kesopanan), yi (kebenaran). Sistem ujian imperial berdasarkan ajarannya berlangsung hingga 1905.</div></div>
     </div>
   </div>
   <div class="comment-section">
     <div class="comment-title">Diskusi</div>
     <div class="comment-subtitle">Siapa tokoh filsafat favoritmu?</div>
+    <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.04em;color:rgba(184,134,46,0.75);margin-bottom:1.2rem;">✉ Komentar akan otomatis membuka draf email ke pemilik situs.</div>
     <div class="comment-divider"></div>
     <div class="comment-form">
       <div class="comment-inputs">
@@ -1421,20 +1571,78 @@
     });
   }
 
-  /* ── COMMENT SYSTEM ── */
-  const comments = {};
+  /* ── COMMENT SYSTEM (tersimpan permanen di browser via localStorage) ── */
+  const STORAGE_KEY = 'filsafat_comments_v1';
+  const OWNER_EMAIL = 'michoahmad04@gmail.com';
+
+  const PAGE_LABELS = {
+    p1: 'Sejarah Filsafat',
+    p2: 'Mazhab-Mazhab Filsafat',
+    p3: 'Filsuf & Kata-Katanya',
+    p4: 'Filsafat Islam',
+    p5: 'Cabang Filsafat',
+    p6: 'Tokoh Filsafat Dunia'
+  };
+
+  function loadComments() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      console.warn('Gagal memuat komentar tersimpan:', e);
+      return {};
+    }
+  }
+
+  function saveComments(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+      console.warn('Gagal menyimpan komentar:', e);
+    }
+  }
+
+  const comments = loadComments();
 
   function addComment(page, nameId, textId, listId) {
     const name = document.getElementById(nameId).value.trim();
+    const emailInput = document.getElementById('ce' + page.slice(1));
+    const email = emailInput ? emailInput.value.trim() : '';
     const text = document.getElementById(textId).value.trim();
     if (!name || !text) { alert('Mohon isi nama dan komentar Anda.'); return; }
 
     if (!comments[page]) comments[page] = [];
-    comments[page].push({ name, text, time: new Date() });
+    comments[page].push({ name, text, time: new Date().toISOString() });
+    saveComments(comments);
+
+    // Kirim otomatis ke email pemilik situs lewat draft email (mailto)
+    sendCommentToEmail(page, name, email, text);
 
     document.getElementById(nameId).value = '';
+    if (emailInput) emailInput.value = '';
     document.getElementById(textId).value = '';
     renderComments(page, listId);
+  }
+
+  function sendCommentToEmail(page, name, email, text) {
+    const pageLabel = PAGE_LABELS[page] || page;
+    const subject = `Komentar baru — ${pageLabel}`;
+    const bodyLines = [
+      `Ada komentar baru di situs Filsafat Ensiklopedia.`,
+      ``,
+      `Halaman: ${pageLabel}`,
+      `Nama: ${name}`,
+      `Email pengirim: ${email || '(tidak diisi)'}`,
+      `Waktu: ${new Date().toLocaleString('id-ID')}`,
+      ``,
+      `Komentar:`,
+      text
+    ];
+    const body = bodyLines.join('\n');
+    const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailWindow = window.open(mailtoUrl, '_blank');
+    // Fallback jika popup diblokir browser
+    if (!mailWindow) { window.location.href = mailtoUrl; }
   }
 
   function renderComments(page, listId) {
@@ -1446,7 +1654,7 @@
     }
     list.innerHTML = data.slice().reverse().map(c => {
       const initials = c.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
-      const timeStr = c.time.toLocaleString('id-ID', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+      const timeStr = new Date(c.time).toLocaleString('id-ID', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
       return `<div class="comment-item">
         <div class="comment-item-header">
           <div class="comment-avatar">${initials}</div>
@@ -1460,6 +1668,14 @@
     }).join('');
   }
 
+  // Muat komentar tersimpan begitu halaman siap
+  document.addEventListener('DOMContentLoaded', () => {
+    Object.keys(PAGE_LABELS).forEach(page => {
+      const num = page.slice(1);
+      renderComments(page, 'cl' + num);
+    });
+  });
+
   /* ── TOKOH FILTER ── */
   function filterTokoh(era, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1467,6 +1683,32 @@
     document.querySelectorAll('.tcard').forEach(card => {
       card.style.display = (era === 'semua' || card.dataset.era === era) ? '' : 'none';
     });
+  }
+
+  /* ── SEARCH FILTER (Mazhab & Filsuf) ── */
+  function filterCards(inputId, cardSelector, gridSelector) {
+    const query = document.getElementById(inputId).value.trim().toLowerCase();
+    const grid = document.querySelector(gridSelector);
+    const cards = grid.querySelectorAll(cardSelector);
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const match = card.textContent.toLowerCase().includes(query);
+      card.style.display = match ? '' : 'none';
+      if (match) visibleCount++;
+    });
+
+    let emptyMsg = grid.querySelector('.search-empty');
+    if (visibleCount === 0) {
+      if (!emptyMsg) {
+        emptyMsg = document.createElement('div');
+        emptyMsg.className = 'search-empty';
+        grid.appendChild(emptyMsg);
+      }
+      emptyMsg.textContent = `Tidak ditemukan hasil untuk "${document.getElementById(inputId).value.trim()}".`;
+    } else if (emptyMsg) {
+      emptyMsg.remove();
+    }
   }
 </script>
 </body>
